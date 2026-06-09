@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Révisions — Implantologie & Chirurgie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#F5EFE6;--surface:#FBF8F3;--surface-done:#EDE5DA;--surface2:#F2EBE1;
+      --text:#2C2018;--muted:#9A8A7A;--accent:#8B1A2F;--accent-l:#F0E0E4;--accent-h:#6E1425;
+      --ok:#7A8C6E;--ok-bg:#EAF0E5;--fail:#B05A4A;--fail-bg:#F7EDEA;
+      --border:#E5D9CE;--border-done:#B8C9AC;--shadow:0 8px 28px rgba(139,26,47,.12);
+      --font:'Outfit',Arial,sans-serif;
+    }
+    html{font-size:16px}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+    #view-home{display:block}#view-chapter{display:none}
+    header{max-width:1200px;margin:0 auto;padding:52px 40px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+    .h-eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .h-title{font-family:var(--font);font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.5px}
+    .h-title em{font-style:normal;color:var(--accent);font-weight:800}
+    .h-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0}
+    .prog-lbl{font-size:11px;color:var(--muted);letter-spacing:.06em}
+    .prog-wrap{width:160px;height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+    .prog-fill{height:100%;background:var(--ok);border-radius:99px;transition:width .4s ease}
+    .btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#FFFFFF;font-family:var(--font);font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;border:none;cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s;text-decoration:none;letter-spacing:.02em}
+    .btn-p:hover{background:var(--accent-h);transform:translateY(-1px)}
+    .divider{max-width:1200px;margin:32px auto 0;padding:0 40px}
+    .divider hr{border:none;border-top:1px solid var(--border)}
+    .sec-lbl{max-width:1200px;margin:28px auto 20px;padding:0 40px;display:flex;align-items:center;gap:12px}
+    .sec-lbl span{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+    .sec-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+    .grid{max-width:1200px;margin:0 auto;padding:0 40px 72px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 20px 18px;cursor:pointer;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:box-shadow .22s,transform .22s,border-color .22s,background .22s}
+    .card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+    .card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:transparent}.card:hover::after{transform:scaleX(1)}
+    .card.done{background:var(--surface-done);border-color:var(--border-done)}.card.done::after{background:var(--ok)}
+    .card-hdr{display:flex;align-items:center;justify-content:space-between}
+    .card-num{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--muted)}
+    .done-tgl{display:flex;align-items:center;gap:6px;cursor:pointer;padding:3px 8px 3px 6px;border-radius:20px;border:1px solid var(--border);background:transparent;font-family:var(--font);font-size:10px;font-weight:500;color:var(--muted);letter-spacing:.04em;transition:background .2s,border-color .2s,color .2s;flex-shrink:0}
+    .done-tgl svg{width:11px;height:11px;flex-shrink:0}
+    .done-tgl:hover{background:var(--accent-l);border-color:var(--accent);color:var(--accent)}
+    .card.done .done-tgl{background:var(--ok-bg);border-color:var(--border-done);color:var(--ok)}
+    .card-title{font-family:var(--font);font-size:15px;font-weight:600;line-height:1.38;color:var(--text);flex:1}
+    .card.done .card-title{color:#7A6058}
+    .card-ftr{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+    .card-tag{font-size:10px;font-weight:500;background:var(--accent-l);color:var(--accent);padding:3px 9px;border-radius:20px}
+    .card.done .card-tag{background:var(--ok-bg);color:var(--ok)}
+    .card-arr{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background .2s,border-color .2s,color .2s}
+    .card:hover .card-arr{background:var(--accent);border-color:var(--accent);color:#FFF8F0}
+    .card.done .card-arr{border-color:var(--border-done);color:var(--ok)}
+    .card.done:hover .card-arr{background:var(--ok);border-color:var(--ok);color:#fff}
+    .quiz-banner{max-width:1200px;margin:0 auto 16px;padding:0 40px}
+    .quiz-inner{background:var(--accent-l);border:1px solid #D9C4C8;border-radius:14px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .quiz-inner h3{font-family:var(--font);font-size:18px;font-weight:700;color:var(--accent);margin-bottom:4px}
+    .quiz-inner p{font-size:13px;color:var(--muted)}
+    .quiz-acts{display:flex;gap:10px;flex-shrink:0}
+    .btn-out{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--accent);font-family:var(--font);font-size:13px;font-weight:500;padding:10px 16px;border-radius:8px;border:1.5px solid var(--accent);cursor:pointer;transition:background .2s}
+    .btn-out:hover{background:rgba(139,26,47,.07)}
+    .ch-nav{max-width:900px;margin:0 auto;padding:32px 32px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:500;background:none;border:none;cursor:pointer;transition:color .2s}
+    .back-btn:hover{color:var(--accent)}
+    .ch-lbl{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .ch-hdr{max-width:900px;margin:24px auto 0;padding:0 32px}
+    .ch-hdr h1{font-family:var(--font);font-size:clamp(22px,3.5vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.3px}
+    .ch-hdr h1 em{font-style:normal;color:var(--accent);font-weight:800}
+    .ch-prog-wrap{max-width:900px;margin:20px auto 0;padding:0 32px;display:flex;align-items:center;gap:12px}
+    .ch-prog-track{flex:1;height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+    .ch-prog-fill{height:100%;background:var(--ok);border-radius:99px;transition:width .4s ease}
+    .ch-prog-txt{font-size:12px;color:var(--muted);white-space:nowrap}
+    .ch-div{max-width:900px;margin:20px auto 0;padding:0 32px}
+    .ch-div hr{border:none;border-top:1px solid var(--border)}
+    .cnt-row{max-width:900px;margin:16px auto 4px;padding:0 32px;display:flex;gap:10px}
+    .badge{font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px}
+    .b-rem{background:var(--accent-l);color:var(--accent)}
+    .b-ok{background:var(--ok-bg);color:var(--ok)}
+    .b-fail{background:var(--fail-bg);color:var(--fail)}
+    .ch-hint{max-width:900px;margin:0 auto 12px;padding:0 32px;font-size:11px;color:var(--muted)}
+    .card-area{max-width:900px;margin:0 auto;padding:0 32px 60px}
+    .flip-card{width:100%;min-height:320px;perspective:1200px;cursor:pointer}
+    .flip-inner{width:100%;min-height:320px;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+    .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+    .flip-face{position:absolute;inset:0;background:var(--surface);border:1px solid var(--border);border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:32px;overflow:hidden}
+    .flip-face.back{transform:rotateY(180deg);background:var(--surface2)}
+    .fc-tag{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+    .fc-q{font-family:var(--font);font-size:clamp(17px,2.5vw,22px);font-weight:700;line-height:1.4;color:var(--text);flex:1}
+    .fc-hint{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:20px;align-self:flex-start}
+    .fc-albl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-bottom:14px}
+    .fc-a{font-size:14px;line-height:1.75;color:var(--text);flex:1;overflow-y:auto}
+    .fc-a strong{font-weight:600}.fc-a ul{padding-left:18px;margin:6px 0}.fc-a li{margin-bottom:5px}.fc-a ol{padding-left:18px;margin:6px 0}
+    .fc-a .hl{background:var(--accent-l);padding:2px 6px;border-radius:4px;font-weight:500}
+    .fc-acts{display:flex;gap:10px;margin-top:18px;flex-shrink:0}
+    .btn-act{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--font);font-size:13px;font-weight:500;padding:11px 16px;border-radius:10px;border:none;cursor:pointer;transition:background .2s,transform .15s}
+    .btn-act:hover{transform:translateY(-1px)}
+    .btn-ok{background:var(--ok-bg);color:var(--ok);border:1px solid #B8C9AC}.btn-ok:hover{background:#daebd3}
+    .btn-fail{background:var(--fail-bg);color:var(--fail);border:1px solid #E8B8B0}.btn-fail:hover{background:#f3dbd7}
+    .nav-btns{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:12px}
+    .nav-count{font-size:12px;color:var(--muted)}
+    .btn-nav{display:inline-flex;align-items:center;gap:6px;font-family:var(--font);font-size:12px;font-weight:500;padding:8px 14px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+    .btn-nav:hover{background:var(--accent-l);color:var(--accent);border-color:var(--accent)}
+    .btn-nav:disabled{opacity:.3;cursor:not-allowed}
+    .empty-state{display:none;flex-direction:column;align-items:center;text-align:center;padding:60px 32px;gap:16px}
+    .empty-state.visible{display:flex}
+    .empty-icon{font-size:40px}
+    .empty-title{font-family:var(--font);font-size:22px;font-weight:700;color:var(--text)}
+    .empty-sub{font-size:14px;color:var(--muted)}
+    .score-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .score-badge{font-size:13px;font-weight:500;padding:6px 16px;border-radius:20px}
+    @media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:768px){
+      header{padding:32px 20px 0;flex-direction:column;align-items:flex-start}
+      .h-right{align-items:flex-start}
+      .divider,.sec-lbl,.quiz-banner{padding-left:20px;padding-right:20px}
+      .grid{grid-template-columns:repeat(2,1fr);padding:0 20px 56px}
+      .quiz-inner{flex-direction:column;align-items:flex-start}
+      .ch-nav,.ch-hdr,.ch-prog-wrap,.ch-div,.cnt-row,.ch-hint,.card-area{padding-left:16px;padding-right:16px}
+      .fc-acts{flex-direction:column}
+    }
+    @media(max-width:480px){.grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.card,.card::after,.flip-inner{transition:none}}
+  </style>
+</head>
+<body>
+<div id="view-home">
+  <header>
+    <div>
+      <p class="h-eyebrow">Révisions — Diplôme Universitaire</p>
+      <h1 class="h-title">Implantologie &amp;<br/><em>Chirurgie orale</em></h1>
+    </div>
+    <div class="h-right">
+      <span class="prog-lbl" id="h-prog-txt">0 / 18 chapitres terminés</span>
+      <div class="prog-wrap"><div class="prog-fill" id="h-prog-fill"></div></div>
+      <button class="btn-p" onclick="document.getElementById('quiz-anch').scrollIntoView({behavior:'smooth'})">Quiz final →</button>
+    </div>
+  </header>
+  <div class="divider"><hr/></div>
+  <div class="sec-lbl"><span>18 chapitres</span></div>
+  <div class="grid" id="home-grid"></div>
+  <div id="quiz-anch" class="quiz-banner">
+    <div class="quiz-inner">
+      <div><h3>Quiz final — tous chapitres</h3><p>Génère un quiz aléatoire à partir de l'ensemble des cours pour tester ta maîtrise globale.</p></div>
+      <div class="quiz-acts">
+        <select id="quiz-count" style="font-family:var(--font);font-size:13px;font-weight:500;padding:10px 14px;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;appearance:none;-webkit-appearance:none;">
+          <option value="5">5 questions</option>
+          <option value="10" selected>10 questions</option>
+          <option value="15">15 questions</option>
+          <option value="20">20 questions</option>
+          <option value="0">Toutes</option>
+        </select>
+        <button class="btn-p" onclick="openQuiz()">Lancer le quiz →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- QUIZ FINAL VIEW -->
+<div id="view-quiz" style="display:none;padding-bottom:60px">
+  <div class="ch-nav">
+    <button class="back-btn" onclick="goHome()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11L4 7l5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Retour
+    </button>
+    <span class="ch-lbl">Quiz final</span>
+  </div>
+  <div class="ch-hdr"><h1>Quiz final —<br/><em>tous chapitres</em></h1></div>
+  <div class="ch-prog-wrap">
+    <div class="ch-prog-track"><div class="ch-prog-fill" id="qz-pf"></div></div>
+    <span class="ch-prog-txt" id="qz-pt">0 / 0</span>
+  </div>
+  <div class="ch-div"><hr/></div>
+  <div class="cnt-row">
+    <span class="badge b-rem" id="qz-rem">—</span>
+    <span class="badge b-ok" id="qz-ok">0 ✓</span>
+    <span class="badge b-fail" id="qz-fail">0 ✗</span>
+  </div>
+  <div class="ch-hint">Questions de type examen — répondez mentalement puis retournez la carte</div>
+  <div class="card-area" id="qz-area">
+    <div class="flip-card" id="qz-fc">
+      <div class="flip-inner" id="qz-inner">
+        <div class="flip-face front">
+          <div class="fc-tag" id="qz-tag"></div>
+          <div class="fc-q" id="qz-q"></div>
+          <div class="fc-hint">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"><rect x="1" y="1" width="12" height="12" rx="3"/><path d="M5 7l2 2 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Cliquer pour révéler
+          </div>
+        </div>
+        <div class="flip-face back">
+          <div class="fc-albl">Réponse attendue</div>
+          <div class="fc-a" id="qz-a"></div>
+          <div class="fc-acts">
+            <button class="btn-act btn-fail" onclick="qzMarkFail()">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 2l10 10M12 2L2 12" stroke-linecap="round"/></svg>
+              À revoir
+            </button>
+            <button class="btn-act btn-ok" onclick="qzMarkOk()">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7l4 4 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Maîtrisé
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns" id="qz-nav-btns">
+      <button class="btn-nav" id="qz-prev" onclick="qzPrev()">← Précédente</button>
+      <span class="nav-count" id="qz-nav-count"></span>
+      <button class="btn-nav" id="qz-next" onclick="qzNext()">Suivante →</button>
+    </div>
+    <div class="empty-state" id="qz-empty">
+      <div class="empty-icon">🎓</div>
+      <div class="empty-title">Quiz terminé !</div>
+      <div class="empty-sub">Résultat de ta session</div>
+      <div class="score-row" id="qz-score-row"></div>
+      <button class="btn-p" onclick="openQuiz()" style="margin-top:12px">Nouveau quiz</button>
+      <button class="btn-out" onclick="goHome()" style="margin-top:6px">Retour à l'accueil</button>
+    </div>
+  </div>
+</div>
+
+<div id="view-chapter">
+  <div class="ch-nav">
+    <button class="back-btn" onclick="goHome()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11L4 7l5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Retour
+    </button>
+    <span class="ch-lbl" id="ch-lbl-num">Chapitre 01</span>
+  </div>
+  <div class="ch-hdr"><h1 id="ch-title">Titre</h1></div>
+  <div class="ch-prog-wrap">
+    <div class="ch-prog-track"><div class="ch-prog-fill" id="ch-pf"></div></div>
+    <span class="ch-prog-txt" id="ch-pt">0 / 0</span>
+  </div>
+  <div class="ch-div"><hr/></div>
+  <div class="cnt-row">
+    <span class="badge b-rem" id="b-rem">—</span>
+    <span class="badge b-ok" id="b-ok">0 ✓</span>
+    <span class="badge b-fail" id="b-fail">0 ✗</span>
+  </div>
+  <div class="ch-hint">Cliquez sur la carte pour révéler la réponse</div>
+  <div class="card-area" id="ch-area">
+    <div class="flip-card" id="fc-el">
+      <div class="flip-inner" id="fc-inner">
+        <div class="flip-face front" id="fc-front">
+          <div class="fc-tag" id="fc-tag"></div>
+          <div class="fc-q" id="fc-q"></div>
+          <div class="fc-hint">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"><rect x="1" y="1" width="12" height="12" rx="3"/><path d="M5 7l2 2 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Cliquer pour révéler
+          </div>
+        </div>
+        <div class="flip-face back">
+          <div class="fc-albl">Réponse</div>
+          <div class="fc-a" id="fc-a"></div>
+          <div class="fc-acts">
+            <button class="btn-act btn-fail" onclick="markFail()">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 2l10 10M12 2L2 12" stroke-linecap="round"/></svg>
+              À revoir
+            </button>
+            <button class="btn-act btn-ok" onclick="markOk()">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7l4 4 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Maîtrisé
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-nav" id="btn-prev" onclick="prevCard()">← Précédente</button>
+      <span class="nav-count" id="nav-count"></span>
+      <button class="btn-nav" id="btn-next" onclick="nextCard()">Suivante →</button>
+    </div>
+    <div class="empty-state" id="ch-empty">
+      <div class="empty-icon">🎉</div>
+      <div class="empty-title">Série terminée !</div>
+      <div class="empty-sub">Tu as évalué toutes les cartes.</div>
+      <div class="score-row" id="score-row"></div>
+      <button class="btn-p" onclick="chRestart(false)" style="margin-top:8px">Recommencer les cartes ratées</button>
+      <button class="btn-out" onclick="chRestart(true)" style="margin-top:4px">Tout recommencer</button>
+    </div>
+  </div>
+</div>
+<script>
+const CHAPTERS=[
+  {num:"01",title:"Anatomie du sinus<br/><em>et de la face</em>",tag:"Anatomie",id:1},
+  {num:"02",title:"Risques et repères anatomiques<br/><em>en chirurgie implantaire</em>",tag:"Anatomie",id:2},
+  {num:"03",title:"Anomalies dentaires<br/><em>et reconstructions osseuses</em>",tag:"Anatomie",id:3},
+  {num:"04",title:"Implantologie<br/><em>esthétique antérieure</em>",tag:"Implantologie",id:4},
+  {num:"05",title:"Temporisation<br/><em>et émergence implanto-prothétique</em>",tag:"Implantologie",id:5},
+  {num:"06",title:"Chirurgie implantaire<br/><em>et techniques de reconstruction</em>",tag:"Chirurgie",id:6},
+  {num:"07",title:"Le sinus maxillaire<br/><em>en chirurgie implantaire</em>",tag:"Chirurgie",id:7},
+  {num:"08",title:"Implantologie<br/><em>dentaire numérique</em>",tag:"Numérique",id:8},
+  {num:"09",title:"Réhabilitation implantaire guidée,<br/><em>ROG et SpiderGraft</em>",tag:"Numérique",id:9},
+  {num:"10",title:"Biologie, remodelage<br/><em>et cicatrisation osseuse</em>",tag:"Biologie",id:10},
+  {num:"11",title:"Infections<br/><em>et antibiothérapie</em>",tag:"Biologie",id:11},
+  {num:"12",title:"Pathologie<br/><em>des sinus</em>",tag:"Biologie",id:12},
+  {num:"13",title:"Incisions, lambeaux<br/><em>et sutures</em>",tag:"Chirurgie",id:13},
+  {num:"14",title:"Régénération<br/><em>osseuse guidée</em>",tag:"Régénération",id:14},
+  {num:"15",title:"Substituts osseux<br/><em>en chirurgie dentaire</em>",tag:"Régénération",id:15},
+  {num:"16",title:"Fondements biologiques<br/><em>et planification implantaire</em>",tag:"Biologie",id:16},
+  {num:"17",title:"Diabète<br/><em>et implantologie</em>",tag:"Médecine",id:17},
+  {num:"18",title:"Embellissement des données<br/><em>en recherche clinique</em>",tag:"Recherche",id:18},
+];
+
+const C={};
+C[1]=[
+  {s:"I. Muscles peauciers",q:"Définir les muscles peauciers de la région péribuccale",a:`Muscles <strong>superficiels</strong>, innervés par le <strong>nerf facial (VII)</strong>, s'insérant sur la peau et responsables de la <strong>mimique</strong>.`},
+  {s:"I. Muscles peauciers",q:"Définir le muscle orbiculaire de la bouche",a:`Muscle central formant un <strong>sphincter autour des lèvres</strong>. Point de convergence de nombreux autres muscles peauciers.`},
+  {s:"I. Muscles peauciers",q:"Quels sont les muscles élévateurs de la lèvre supérieure ?",a:`<ul><li><strong>Élévateur de la lèvre supérieure et de l'aile du nez :</strong> os nasal → lèvre supérieure.</li><li><strong>Petit zygomatique :</strong> rebord orbitaire inférieur → lèvre supérieure.</li><li><strong>Grand zygomatique :</strong> arcade zygomatique → commissure labiale.</li><li><strong>Élévateur de l'angle de la bouche (muscle canin) :</strong> plus profond, fosse canine.</li></ul>`},
+  {s:"I. Muscles peauciers",q:"Cas clinique — Quel sourire produisent les trois premiers muscles élévateurs ?",a:`Le <span class="hl">sourire « commissural »</span> : tire les commissures vers le haut et l'extérieur. Le plus commun : <strong>70 % de la population</strong>.`},
+  {s:"I. Muscles peauciers",q:"Cas clinique — Quel sourire produit le muscle canin en s'ajoutant aux précédents ?",a:`Le <span class="hl">sourire « gingival » ou « canin »</span> : relève davantage la lèvre supérieure et expose les canines. Présent chez <strong>20-25 % des cas</strong>.`},
+  {s:"I. Muscles peauciers",q:"Quels sont les muscles de la lèvre inférieure et du menton ?",a:`<ul><li><strong>Muscle mentonnier (mentalis).</strong></li><li><strong>Muscle abaisseur de la lèvre inférieure.</strong></li><li><strong>Muscle abaisseur de l'angle de la bouche (DAO — Depressor Anguli Oris).</strong></li></ul>`},
+  {s:"I. Muscles peauciers",q:"Cas clinique — Importance clinique du muscle DAO ?",a:`Hypercontraction avec le vieillissement → <em>« pli d'amertume »</em>. Cible fréquente des <span class="hl">injections de toxine botulique</span> pour remonter les coins de la bouche.`},
+  {s:"I. Muscles peauciers",q:"Que savez-vous du muscle Buccinateur ?",a:`Muscle <strong>profond de la joue</strong>, paroi interne sous la muqueuse. Action : souffler et repousser les aliments. Rapport : perforé par le <span class="hl">canal de Sténon (conduit parotidien)</span>.`},
+  {s:"I. Muscles peauciers",q:"Que savez-vous du muscle Platysma ?",a:`Large muscle <strong>superficiel</strong>, région mandibulaire → peau du cou. Quasiment pas d'insertion osseuse. Se contracte en <strong>tendant la lèvre inférieure</strong>.`},
+  {s:"II. Vaisseaux & nerfs",q:"Où s'abouche le canal de Sténon de la glande parotide ?",a:`Perfore le buccinateur et s'abouche en regard de la <span class="hl">2ème molaire supérieure</span>.`},
+  {s:"II. Vaisseaux & nerfs",q:"Décrire le trajet de l'artère faciale et ses branches",a:`Origine : carotide externe. Passe sous le bord inférieur de la mandibule (en avant du masséter), remonte sinueusement vers l'angle interne de l'œil. Plus basse = plus profonde. Branches : artères labiales inférieure et supérieure, artère nasale latérale.`},
+  {s:"II. Vaisseaux & nerfs",q:"Risque de l'artère faciale lors d'un abord latéral de la mandibule",a:`L'artère faciale n'est <strong>jamais sous-périostée</strong>. Rester en plan <span class="hl">sous-périosté</span> protège de toute lésion. <strong>Hémorragie si le périoste est perforé.</strong>`},
+  {s:"II. Vaisseaux & nerfs",q:"Importance de la veine faciale pour les injections",a:`Trajet <strong>plus rectiligne</strong> que l'artère, en arrière et plus <strong>superficiellement</strong>. <span class="hl">Repère clé pour éviter une injection intravasculaire.</span>`},
+  {s:"II. Vaisseaux & nerfs",q:"Branches terminales du nerf facial (VII) d'intérêt chirurgical",a:`<ul><li><strong>Rameau buccal :</strong> muscles de la lèvre supérieure.</li><li><strong>Rameau marginal de la mandibule :</strong> en dehors des vaisseaux faciaux, muscles de la lèvre inférieure.</li></ul>`},
+  {s:"II. Vaisseaux & nerfs",q:"Conséquence d'une coagulation extensive au niveau du rameau marginal",a:`<span class="hl">Paralysie de la lèvre inférieure sans récupération possible.</span>`},
+  {s:"III. Sinus maxillaire",q:"Repères musculaires profonds de la région ptérygo-maxillaire",a:`Ptérygoïdien médial (médial) et ptérygoïdien latéral (latéral, deux faisceaux). L'artère maxillaire passe le plus souvent <span class="hl">entre les deux faisceaux du ptérygoïdien latéral</span>.`},
+  {s:"III. Sinus maxillaire",q:"Vascularisation de la paroi latérale du sinus maxillaire",a:`<ul><li><strong>Artère alvéolaire postéro-supérieure :</strong> branche de l'artère maxillaire, tubérosité → paroi postéro-latérale et molaires.</li><li><strong>Artère infra-orbitaire :</strong> autre branche, sort par le foramen infra-orbitaire.</li></ul>`},
+  {s:"III. Sinus maxillaire",q:"Anastomose alvéolo-antrale (AAA) et importance lors du sinus lift",a:`Anastomose entre artère alvéolaire postéro-supérieure et artère infra-orbitaire, dans <span class="hl">l'épaisseur de la paroi latérale du sinus</span>. Si gros calibre → saignement important + risque de <strong>déchirure de la membrane de Schneider</strong>.`},
+  {s:"III. Sinus maxillaire",q:"Septa de Underwood : définition et conduite à tenir",a:`Cloisons osseuses incomplètes sur le plancher du sinus (~⅓ des cas). Membrane très fine et adhérente au sommet → <span class="hl">risque très élevé de déchirure</span>. Conduite : volet entre deux septa ; si déchirure majeure, abraser le septum et ré-intervenir plus tard.`},
+  {s:"III. Sinus maxillaire",q:"Interpréter au scanner : niveau hydro-aérique / épaississement muqueux en cadre / opacité arrondie",a:`<ul><li><strong>Niveau hydro-aérique :</strong> pus → <span class="hl">contre-indication à l'intervention.</span></li><li><strong>Épaississement muqueux en cadre :</strong> sinusite chronique → <strong>pas une contre-indication.</strong></li><li><strong>Opacité arrondie :</strong> polype/kyste → <strong>pas une contre-indication.</strong></li></ul>`},
+  {s:"III. Sinus maxillaire",q:"Rapport paroi latérale du sinus / joue — Rôle de la Boule de Bichat",a:`Rapport avec muqueuse buccale, buccinateur et <strong>corps adipeux de la joue (Boule de Bichat)</strong>. Outil de choix pour fermer les <span class="hl">communications bucco-sinusiennes (CBS)</span>.`},
+  {s:"IV. Vascularisation palatine",q:"Vascularisation antérieure du palais et importance clinique",a:`<strong>Artère naso-palatine</strong> (foramen incisif). Peut être <span class="hl">sectionnée sans séquelle majeure</span> : saignement modéré, sensibilité récupérée.`},
+  {s:"IV. Vascularisation palatine",q:"Vascularisation postérieure du palais et risques chirurgicaux",a:`<strong>Artère grande palatine</strong> (foramen grand palatin) — <span class="hl">calibre important</span>, hémorragie significative si lésée. Pour les greffes conjonctives : <strong>prélèvements de conjonctif enfoui</strong> préférés aux greffes épithélio-conjonctives.`},
+  {s:"IV. Vascularisation palatine",q:"Anastomose entre systèmes naso-palatin et grand palatin",a:`Crée une <strong>boucle vasculaire robuste</strong> au niveau du palais.`},
+];
+C[2]=[
+  {s:"I. Sinus maxillaire",q:"Artère alvéolo-antrale (AAA) et risque lors du sinus lift",a:`Anastomose artère alvéolaire postéro-supérieure / artère infra-orbitaire dans la paroi latérale du sinus. Risque <strong>hémorragique</strong> lors de la fenêtre osseuse. Visible sur CBCT comme un canal intra-osseux.`},
+  {s:"I. Sinus maxillaire",q:"Trois trajets possibles de l'artère alvéolo-antrale",a:`<ul><li><strong>Intra-osseux :</strong> le plus à risque, artère fraisée inévitablement.</li><li><strong>Intra-sinusien (médial) :</strong> sous la membrane, parfois réclinable.</li><li><strong>Extra-osseux (latéral) :</strong> face externe de l'os.</li></ul>`},
+  {s:"I. Sinus maxillaire",q:"Conduite à tenir en cas de perforation large de la membrane sinusienne sur un septum",a:`Interrompre la greffe, <strong>fraiser le septum</strong> pour l'aplanir, suturer, laisser cicatriser plusieurs mois puis réintervenir (muqueuse épaissie = plus résistante).`},
+  {s:"I. Sinus maxillaire",q:"Quelle pathologie sinusienne est une contre-indication formelle au sinus lift ?",a:`La <strong>sinusite maxillaire avérée</strong> (comblement total/quasi-total) : adresser à l'ORL. Épaississement muqueux modéré et polype <strong>ne sont pas des contre-indications.</strong>`},
+  {s:"I. Sinus maxillaire",q:"Rôle et utilisation de la boule de Bichat",a:`Masse de tissu adipeux très vascularisée, latéralement au sinus. <strong>Lambeau pédiculé de choix pour fermer les CBS de grande taille</strong>.`},
+  {s:"II. Région maxillaire antérieure",q:"Risques anatomiques de la région incisive",a:`La résorption centripète crée une <strong>concavité de la corticale externe</strong> → axe implantaire difficile + risque de perforation vestibulaire. <strong>Greffe d'apposition souvent nécessaire.</strong>`},
+  {s:"II. Région maxillaire antérieure",q:"Statut du pédicule naso-palatin dans le contexte implantaire",a:`<strong>Ne constitue pas un obstacle majeur.</strong> Peut être sectionné et le canal greffé sans séquelle notable.`},
+  {s:"II. Région maxillaire antérieure",q:"Risque spécifique de la région canine",a:`Zone de faible largeur osseuse entre cavité nasale et sinus maxillaire. Risque de lésion du <span class="hl">canal lacrymo-nasal</span> si l'implant est mal axé.`},
+  {s:"III. Mandibule — NAI",q:"Trajet du NAI et implications pour les prélèvements ramiques",a:`En région postérieure (ramus) : nerf très <strong>latéral</strong>, proche de la corticale externe. En région molaire : devient plus <strong>profond</strong> et se médialise. Zone sécurisée de prélèvement : face externe du ramus, en avant et en bas.`},
+  {s:"III. Mandibule — NAI",q:"Boucle antérieure du nerf mentonnier et son risque",a:`Avant d'émerger, le nerf forme une <strong>boucle remontant vers l'arrière</strong> de plusieurs mm en avant du foramen. Un implant trop proche en avant peut sectionner cette boucle même si l'imagerie semble sécurisée.`},
+  {s:"III. Mandibule — NAI",q:"Pourquoi le déroutement du NAI est-il abandonné ?",a:`Car il cause des <strong>lésions quasi systématiques</strong>.`},
+  {s:"IV. Symphyse et plancher buccal",q:"Risque vital de l'artère sublinguale lors du forage implantaire",a:`Artère linguale → plancher buccal, très près de la face interne de la symphyse. Perforation de la corticale linguale → <span class="hl">hématome disséquant du plancher buccal = urgence vitale (asphyxie)</span>. Prélèvements bicorticaux dans cette zone : <strong>formellement contre-indiqués.</strong>`},
+  {s:"IV. Symphyse et plancher buccal",q:"Différence de risque entre artère sublinguale et artère submentale",a:`<ul><li><strong>Sublinguale :</strong> face interne → perforation linguale → hématome disséquant = <strong>urgence vitale.</strong></li><li><strong>Submentale :</strong> bord inférieur → hématome sous-cutané = <strong>moins grave, gérable par compression.</strong></li></ul>`},
+];
+C[3]=[
+  {s:"I. Anomalies fréquentes",q:"Principales anomalies dentaires par ordre de fréquence",a:`<ol><li>Dents de sagesse incluses.</li><li>Canines incluses.</li><li>Agénésies (incisives latérales, prémolaires).</li><li>Odontome.</li><li>Plasmocytome (rare).</li></ol>`},
+  {s:"II. Canines incluses",q:"Positions possibles d'une canine incluse",a:`<strong>Palatine</strong> (la plus fréquente, muqueuse souvent « soufflée »), <strong>vestibulaire</strong>, <strong>vestibulo-palatine</strong>, ou <strong>ankylosée</strong> (fusionnée à l'os).`},
+  {s:"II. Canines incluses",q:"Protocole chirurgical d'extraction d'une canine incluse",a:`Double lambeau (vestibulaire + palatin). Sectionnement à la <strong>piézoélectricité</strong>. Comblement obligatoire (os allogénique en particules). Attendre <strong>3 à 4 mois</strong> pour une densité osseuse radiologiquement satisfaisante.`},
+  {s:"III. Agénésies d'incisives latérales",q:"Inconvénients majeurs de la fermeture orthodontique de l'espace",a:`Esthétique : canine plus volumineuse et plus jaune → aspect « vampire ». Fonctionnel : perte du guidage canin. Architectural : dépression inesthétique à la position d'origine. Symétrie : problématique si unilatérale.`},
+  {s:"III. Agénésies d'incisives latérales",q:"Pourquoi réhydrater un bloc allogénique avant la pose ?",a:`<strong>Impératif : 10 minutes dans du sérum physiologique</strong> pour le rendre hydrophile et favoriser sa revascularisation.`},
+  {s:"III. Agénésies d'incisives latérales",q:"Pourquoi les décortications sont-elles essentielles lors d'une greffe en bloc ?",a:`Elles permettent aux <strong>cellules souches mésenchymateuses et aux vaisseaux sanguins</strong> de l'os du patient de coloniser le greffon. Quelques perforations larges valent mieux que de multiples petites.`},
+  {s:"III. Agénésies d'incisives latérales",q:"Astuce technique pour la vis d'ostéosynthèse du bloc osseux",a:`La vis doit <strong>traverser le greffon et s'ancrer dans l'os cortical opposé</strong> (ex : corticale palatine). Longueur = épaisseur os résiduel + épaisseur greffon + marge de sécurité.`},
+  {s:"III. Agénésies d'incisives latérales",q:"Délai de cicatrisation après greffe en bloc avant pose de l'implant",a:`<strong>5 à 9 mois</strong> pour que le greffon soit intégré.`},
+  {s:"IV. Principes biologiques",q:"Perte de viabilité cellulaire d'un bloc autogène et nutriment critique",a:`Perte de <strong>40 à 60 % de viabilité cellulaire</strong> immédiatement (ischémie). Nutriment le plus critique : le <strong>glucose</strong>.`},
+  {s:"IV. Principes biologiques",q:"Sur quoi repose le succès d'une greffe osseuse ?",a:`Sur la capacité de l'os du patient à <strong>recoloniser</strong> le greffon. La décortication apporte <strong>cellules souches mésenchymateuses (CSM)</strong>, <strong>facteurs de croissance (VEGF, TGF-β)</strong> et <strong>péricytes</strong> pour initier la revascularisation.`},
+  {s:"IV. Principes biologiques",q:"Comparer os autogène et os allogénique",a:`<strong>Autogène :</strong> gold standard, ostéogénique + ostéo-inducteur + ostéoconducteur, résorption minimale, mais second site chirurgical. <strong>Allogénique :</strong> pas de site donneur, quantité illimitée, uniquement ostéoconducteur. En respectant le protocole, résultats cliniques <strong>pratiquement identiques</strong>.`},
+];
+C[4]=[
+  {s:"I. Épidémiologie",q:"Statistique clé sur les défauts osseux en sites édentés antérieurs",a:`<strong>91 % des sites édentés antérieurs présentent des défauts osseux.</strong> Classification de Seibert : Classe 1 (horizontal), Classe 2 (vertical), Classe 3 (combinée, la plus fréquente avec le temps).`},
+  {s:"I. Épidémiologie",q:"Que montrent les études sur les résultats esthétiques des implants unitaires antérieurs ?",a:`Seulement <strong>deux tiers des patients</strong> obtiennent une papille complète. Un tiers présente un défaut. Cette réalité doit être communiquée au patient avant le traitement.`},
+  {s:"I. Épidémiologie",q:"Décrire le PES et le PES/WES",a:`<ul><li><strong>PES de Fürhauser :</strong> esthétique gingivale (7 critères, note sur 14).</li><li><strong>PES/WES de Belzer :</strong> ajoute l'évaluation de la couronne (le blanc) à l'évaluation de la gencive (le rose). Un bon résultat = intégration tissulaire + prothèse adéquate.</li></ul>`},
+  {s:"II. Positionnement implantaire",q:"Erreur de positionnement la plus critique en secteur antérieur",a:`Le <strong>positionnement trop vestibulaire</strong> : récession gingivale, transparence grisâtre, résultat désastreux. Un implant légèrement trop palatin est préférable.`},
+  {s:"II. Positionnement implantaire",q:"Quelle est l'étape la plus importante du forage ?",a:`<strong>Le premier forage</strong> (le simple pointage). Une erreur à ce stade est difficile à rattraper. Il faut savoir renoncer à poser l'implant si le forage est mal positionné.`},
+  {s:"III. Gestion alvéolaire",q:"Mécanismes de résorption après extraction",a:`Résorption sur deux fronts : mur interne (<em>bundle bone</em>) et <strong>corticale externe</strong>. En secteur antérieur (os fin), perte sur les deux fronts → <strong>résorption verticale marquée</strong>.`},
+  {s:"III. Gestion alvéolaire",q:"Pourquoi éviter les lambeaux et incisions de décharge en secteur antérieur ?",a:`Expose l'os → résorption supplémentaire, déplace la ligne muco-gingivale, traumatise les papilles, compromet le résultat esthétique.`},
+  {s:"III. Gestion alvéolaire",q:"Distinction Bio-Oss Collagène vs Bio-Oss Granules pour la préservation alvéolaire",a:`Les études de référence ont utilisé le <strong>Bio-Oss Collagène</strong>, qui contient une trame de collagène favorisant le remaniement osseux. Utiliser un produit différent en pensant reproduire ces résultats est une <strong>erreur</strong>.`},
+  {s:"III. Gestion alvéolaire",q:"Classification d'Elian des alvéoles",a:`<ul><li><strong>Type 1 :</strong> paroi osseuse et tissus mous intacts → <strong>préservation pure.</strong></li><li><strong>Type 2 :</strong> perte de la paroi osseuse, tissus mous présents → <strong>reconstruction.</strong></li><li><strong>Type 3 :</strong> perte de l'os et des tissus mous → <strong>reconstruction complexe.</strong></li></ul>`},
+  {s:"IV. Gestion du patient",q:"Première angoisse du patient face à l'extraction d'une dent antérieure",a:`<strong>« Est-ce que je vais rester sans dent ? »</strong> Commencer par : <em>« Je vous rassure, vous ne serez jamais sans dent. »</em>`},
+  {s:"IV. Gestion du patient",q:"Contribution respective des tissus durs et mous pour restaurer le volume alvéolaire",a:`<strong>65 % tissus durs</strong> (os) et <strong>35 % tissus mous</strong> (gencive). Une greffe de tissu conjonctif est souvent indispensable pour compléter la régénération osseuse.`},
+];
+C[5]=[
+  {s:"I. Temporisation — Principes",q:"Trois fonctions essentielles de la temporisation en implantologie",a:`<ul><li><strong>Esthétique :</strong> remplacer la dent absente.</li><li><strong>Fonctionnelle :</strong> mastication et phonation.</li><li><strong>Conditionnement tissulaire :</strong> sculpter les tissus mous pour créer un profil d'émergence naturel.</li></ul>`},
+  {s:"I. Temporisation — Principes",q:"Forme du pontic selon l'objectif thérapeutique",a:`<ul><li><strong>Préservation simple :</strong> légère compression, pas d'objectif de profil d'émergence spécifique.</li><li><strong>Futur implant :</strong> pontic <strong>ovoïde pénétrant dans l'alvéole</strong> pour créer un tunnel gingival imitant la dent naturelle.</li></ul>`},
+  {s:"II. Dispositifs",q:"Règles de conception d'une PAP pour la temporisation implantaire",a:`<ul><li><strong>Pas de retour vestibulaire</strong> (préserver le volume pour les greffes).</li><li><strong>Proscrire les résines souples (Flexite)</strong> : difficiles à retoucher, écrasent les papilles.</li><li><strong>Pontic ovoïde</strong> de compression.</li></ul>`},
+  {s:"II. Dispositifs",q:"Pourquoi les ailettes métalliques sont-elles préférées aux ailettes en résine pour un bridge collé ?",a:`Les ailettes métalliques permettent des <strong>déposes et reposes multiples sans risque de fracture</strong>. Les ailettes en résine se fracturent à la dépose → usage unique, incompatible avec un traitement implantaire multi-étapes.`},
+  {s:"II. Dispositifs",q:"Comparer bridge collé bilatéral et bridge collé cantilever",a:`<ul><li><strong>Bilatéral :</strong> peut induire une <strong>vestibuloversion</strong> (effet de « coin » → espace prothétique élargi).</li><li><strong>Cantilever :</strong> moins de mouvements parasites, dépose facile, se décolle moins souvent.</li></ul>`},
+  {s:"II. Dispositifs",q:"Point de conception critique du mainteneur d'espace soudé sur bagues",a:`Intégrer un <strong>taquet occlusal ou appui cingulaire</strong> pour empêcher l'enfoncement de la structure dans la gencive.`},
+  {s:"III. Attentes",q:"Dans quelles conditions est-il impossible de recréer une papille ?",a:`Si la distance entre le <strong>point de contact des couronnes</strong> et la <strong>crête osseuse</strong> est supérieure à <strong>5-6 mm</strong>. Le praticien doit l'annoncer explicitement avant le traitement.`},
+  {s:"IV. EII",q:"Mythe à déconstruire sur l'EII et la résorption osseuse",a:`L'implant <strong>ne stoppe pas</strong> la résorption post-extractionnelle. La résorption du mur osseux vestibulaire se produit de la même manière. L'EII doit donc <strong>anticiper et compenser</strong> cette résorption.`},
+  {s:"IV. EII",q:"Trois principes chirurgicaux clés de l'EII",a:`<ul><li><strong>Comblement systématique du gap vestibulaire.</strong></li><li><strong>Diamètre réduit de l'implant</strong> (max 4 mm pour une centrale).</li><li><strong>Enfouissement sous-crestal :</strong> col de l'implant à <strong>1,5-2 mm sous la crête vestibulaire.</strong></li></ul>`},
+  {s:"IV. EII",q:"Classification de Kan (position de la racine) et implications pour l'EII",a:`<ul><li><strong>Classe 1 (80 %) :</strong> racine plaquée contre la paroi palatine → risque de forage trop vestibulaire → s'orienter activement en palatin.</li><li><strong>Classe 2 :</strong> racine centrée.</li><li><strong>Classe 3 (0,7 %) :</strong> racine contre la paroi vestibulaire → <strong>cas le plus favorable pour l'EII.</strong></li><li><strong>Classe 4 :</strong> racine occupe tout le volume.</li></ul>`},
+  {s:"IV. EII",q:"Procédure de comblement du gap lors d'une EII",a:`Forage → visser la <strong>vis de couverture</strong> (protège la connexion) → mettre l'implant en place → combler le gap vestibulaire → dévisser la vis de couverture.`},
+  {s:"IV. EII",q:"Concept de la « Dual Zone » (Chu & Tarnow)",a:`Zone 1 (osseuse) : gap implant/os vestibulaire → biomatériau. Zone 2 (tissulaire) : espace entre couronne provisoire et tissu gingival → biomatériau pour « gonfler » les tissus de l'intérieur. Efficace sur les patients avec <strong>biotype épais</strong>.`},
+];
+C[6]=[
+  {s:"I. Biologie",q:"Conséquences vasculaires de la perte du ligament parodontal autour d'un implant",a:`Implant : 2 sources vasculaires vs 3 pour une dent. Défense immunitaire réduite → risque de <strong>péri-implantite</strong>. La <strong>stabilité primaire parfaite</strong> est cruciale.`},
+  {s:"I. Biologie",q:"Classification de Lekholm et Zarb (qualité osseuse)",a:`<ul><li><strong>Type 1 :</strong> cortical dense, faible vascularisation, risque surchauffe.</li><li><strong>Type 2 :</strong> corticale épaisse + spongieux dense — <strong>le plus favorable.</strong></li><li><strong>Type 3 :</strong> corticale fine + spongieux de bonne densité.</li><li><strong>Type 4 :</strong> corticale fine + spongieux de faible densité — stabilité primaire difficile.</li></ul>`},
+  {s:"I. Biologie",q:"Règles de marge pour hauteur et largeur osseuse",a:`Hauteur : <strong>marge de sécurité de 2 mm</strong> par rapport aux obstacles nobles. Largeur : <strong>1 mm d'os de chaque côté</strong> de l'implant.`},
+  {s:"II. Matériaux",q:"Propriétés et utilisations des concentrés plaquettaires (PRF)",a:`100 % autologue (centrifugation du sang). « Sticky Bone » (greffon cohésif), membrane de PRF (protection biologique du site).`},
+  {s:"III. Techniques",q:"Trois techniques d'élévation sinusienne et leurs indications",a:`<ul><li><strong>Approche crestale (Summers) :</strong> ostéotomes + maillet, hauteur > 5 mm. Risque VPPB.</li><li><strong>Intralift (ultrasons) :</strong> hauteur > 4-5 mm, pas de VPPB, dôme large.</li><li><strong>Approche latérale (volet) :</strong> hauteur < 4-5 mm, contrôle visuel, gain important.</li></ul>`},
+  {s:"III. Techniques",q:"Qu'est-ce que le VPPB et dans quel contexte survient-il ?",a:`Vertige Positionnel Paroxystique Bénin, lié aux vibrations des ostéotomes de Summers perturbant l'oreille interne. <span class="hl">Interroger systématiquement les patients sur leurs antécédents de vertiges</span> avant cette technique.`},
+  {s:"III. Techniques",q:"Distraction ostéogénique horizontale : indication et avantage",a:`Crête fine avec ≥ <strong>2-3 mm de spongieux</strong> entre les corticales. Pose d'implant en <strong>un seul temps chirurgical</strong>.`},
+  {s:"III. Techniques",q:"Reconstruction en regard du foramen mentonnier",a:`<strong>Exposer chirurgicalement le nerf</strong> pour le contrôler visuellement. Le greffon est « creusé » pour s'adapter à l'émergence du nerf sans le comprimer.`},
+  {s:"IV. Implants zygomatiques",q:"Indication et principe des implants zygomatiques",a:`Résorption maxillaire extrême. Ancrage dans <strong>l'os zygomatique (pommette)</strong>, dense et stable. Technique réservée aux experts.`},
+];
+C[7]=[
+  {s:"I. Anatomie",q:"Quatre parois du sinus maxillaire",a:`<ul><li><strong>Toit :</strong> plancher de l'orbite.</li><li><strong>Plancher :</strong> apex des dents postérieures.</li><li><strong>Médiale :</strong> paroi latérale de la fosse nasale + ostium.</li><li><strong>Antéro-latérale :</strong> voie d'abord chirurgicale principale.</li></ul>`},
+  {s:"I. Anatomie",q:"Pneumatisation du sinus maxillaire : quand s'accélère-t-elle ?",a:`S'accélère après les <strong>extractions dentaires</strong> → le sinus prend de la place au détriment de l'os alvéolaire.`},
+  {s:"I. Anatomie",q:"La membrane de Schneider a-t-elle une capacité ostéogénique ?",a:`<strong>Non.</strong> C'est une membrane respiratoire <span class="hl">sans aucune capacité ostéogénique</span>. Le matériau de greffe doit être placé sous elle au contact de l'os.`},
+  {s:"II. Propagation infectieuse",q:"Pourquoi les veines de la face sont-elles particulièrement à risque ?",a:`<strong>Dépourvues de valvules</strong> → le sang (et les bactéries) circulent dans les deux sens → <span class="hl">dissémination rétrograde possible vers le sinus caverneux.</span>`},
+  {s:"II. Propagation infectieuse",q:"Trajet infectieux type d'une molaire maxillaire vers l'endocrâne",a:`Infection molaire → sinusite maxillaire → ethmoïde → <strong>plexus ptérygoïdien + veine ophtalmique</strong> → <strong>sinus caverneux</strong> → risque d'abcès cérébral.`},
+  {s:"II. Propagation infectieuse",q:"Rôle de la veine angulaire dans la propagation infectieuse",a:`Voie directe entre <strong>veine faciale</strong> (externe) et <strong>veine ophtalmique</strong> (interne → sinus caverneux), à l'angle médial de l'œil.`},
+  {s:"III. Implications chirurgicales",q:"Conditions pour la pose simultanée d'implants lors d'un comblement de sinus",a:`Hauteur d'os résiduel ≥ <strong>4-5 mm</strong> + bonne densité osseuse. Si insuffisant → pose différée après <strong>~6 mois</strong> de cicatrisation.`},
+  {s:"III. Implications chirurgicales",q:"Lésions sinusiennes ne contre-indiquant pas le comblement",a:`Kyste sous-muqueux (pseudokyste), épaississement modéré de la membrane de Schneider, polype de petite taille. Ces formations disparaissent souvent après le comblement.`},
+  {s:"III. Implications chirurgicales",q:"Principe fondamental de la prise en charge d'une CBS",a:`Une fermeture muqueuse seule est insuffisante. Il faut recréer une <strong>barrière osseuse</strong> pour isoler la cavité buccale du sinus.`},
+];
+C[8]=[
+  {s:"I. Philosophie",q:"Philosophie « prothèse-d'abord » et ses conséquences pratiques",a:`La chirurgie sert le projet prothétique. Concevoir le <strong>profil d'émergence</strong> en amont, adapter le positionnement implantaire au projet (pas l'inverse).`},
+  {s:"I. Philosophie",q:"Distances 3D critiques en implantologie",a:`<ul><li><strong>Épaisseur vestibulaire ≥ 2 mm.</strong></li><li><strong>Distance inter-implantaire ≥ 3 mm.</strong></li><li><strong>Distance implant-dent adjacente ~1,5 mm.</strong></li><li><strong>Espace biologique vertical ~1,5-2 mm.</strong></li></ul>`},
+  {s:"II. Chirurgie guidée",q:"Comparer chirurgie guidée statique et chirurgie naviguée",a:`<ul><li><strong>Statique :</strong> meilleure précision, coût plus faible, provisoires préparables en amont. Feedback tactile réduit.</li><li><strong>Naviguée :</strong> adaptation en temps réel, meilleure que free-hand. Coût élevé, parfois moins précise que la statique.</li></ul>`},
+  {s:"II. Chirurgie guidée",q:"Qu'est-ce qu'un pilier SSA/SSAGF ?",a:`SSA : Scannable Surgical Abutment préformé. SSAGF : 2ème génération (Guided Flow) avec zones scannables latérales pour <strong>empreinte sans démontage</strong>. Les zones scannables SSAGF <strong>ne doivent pas être recouvertes de composite.</strong>`},
+  {s:"II. Chirurgie guidée",q:"Séquencement en trois séances du protocole SSA/SSAGF",a:`<ul><li><strong>Séance 1 :</strong> extraction, implant, pilier SSA, personnalisation composite, comblement.</li><li><strong>Séance 2 (3-4 mois) :</strong> empreinte numérique sans démontage.</li><li><strong>Séance 3 :</strong> dépose SSA, vérification ISQ, pose de la couronne.</li></ul>`},
+  {s:"III. Réhabilitations complètes",q:"Principe du guide base ostéosynthésé",a:`Créer une <strong>référence osseuse rigide</strong> (guide base titane vissé par vis d'ostéosynthèse) pour transférer la planification avec haute précision quand les repères dentaires sont insuffisants.`},
+  {s:"III. Réhabilitations complètes",q:"Limites du guidage statique en édentement complet",a:`Muqueuse compressible + crête résorbée → risque de positionnement imprécis du guide base. Alternatives : chirurgie à main levée ou chirurgie dynamique/navigation (X-Guide).`},
+];
+C[9]=[
+  {s:"I. Biologie du remodelage",q:"Chronologie et distribution de la perte osseuse post-extraction",a:`<strong>⅔ de la perte volumique dans les 3 premiers mois.</strong> Perte plus importante en <strong>largeur qu'en hauteur</strong>, vestibulaire > palatine. Biotype fin → remodelage vestibulaire accentué.`},
+  {s:"I. Biologie du remodelage",q:"Pourquoi les lambeaux étendus augmentent-ils la résorption ?",a:`Le décollement muco-périosté étendu augmente la résorption → privilégier les <strong>extractions atraumatiques sans lambeaux étendus</strong>.`},
+  {s:"II. Principes PASS",q:"Les quatre principes PASS de la ROG",a:`<ul><li><strong>P — Primary closure :</strong> fermeture primaire.</li><li><strong>A — Angiogenicity :</strong> néo-vascularisation.</li><li><strong>S — Space maintenance :</strong> maintien d'espace stable.</li><li><strong>S — Stability :</strong> stabilité primaire.</li></ul>`},
+  {s:"II. Principes PASS",q:"Technique d'incision et de suture pour la fermeture primaire en ROG",a:`Incision décalée en vestibulaire. Dissection périostée avec lame neuve. Sutures : <strong>matelassier horizontal à ~5 mm en apical</strong> + points simples complémentaires.`},
+  {s:"III. Tissus mous péri-implantaires",q:"Paramètres idéaux des tissus mous péri-implantaires",a:`≥ <strong>2 mm de gencive kératinisée</strong>, épaisseur gingivale ≥ 2 mm, hauteur supra-osseuse ≥ 2 mm, os vestibulaire ~2 mm, espace biologique ~3-4 mm.`},
+  {s:"IV. SpiderGraft",q:"Dispositif SpiderGraft : description et indications",a:`Grille modelable fixée transgingivalement sur l'implant → mainteneur d'espace. Indications : défauts vestibulaires, spires exposées, post-extraction localisé. Trois hauteurs (1,0 / 1,5 / 2,5 mm).`},
+  {s:"IV. SpiderGraft",q:"Stratégie de comblement en couches avec le SpiderGraft",a:`Au contact des spires exposées : <strong>os autogène</strong>. En surcontour : <strong>allo- ou xénogreffe</strong> pour maintien volumique. Sur-correction vestibulaire de <strong>2-3 mm</strong>. Position implantaire : <strong>2 mm infra-crestal.</strong>`},
+  {s:"IV. SpiderGraft",q:"Comment récupérer l'os autogène au forage ?",a:`Protocole <strong>sans eau</strong>, vitesse ~700-800 tr/min, mouvements aller-retour doux. Collecter systématiquement les copeaux d'os sur les forets.`},
+];
+C[10]=[
+  {s:"I. Types de cicatrisation",q:"Distinguer réparation, régénération, cicatrisation excessive et déficiente",a:`<ul><li><strong>Réparation :</strong> restauration fonctionnelle sans retour à l'état initial.</li><li><strong>Régénération :</strong> reformation à l'identique (rare — ex : muqueuse buccale).</li><li><strong>Excessive :</strong> fibrose, brides.</li><li><strong>Déficiente :</strong> échec de fermeture/maturation.</li></ul>`},
+  {s:"II. Cellules osseuses",q:"Ostéoclaste : origine, différenciation et mécanisme de résorption",a:`Origine : lignée hématopoïétique. Différenciation : M-CSF + <strong>RANKL</strong>. Mécanisme : acidification → dissolution minérale ; cathepsines/MMPs → dégradation matrice organique → lacunes de Howship.`},
+  {s:"II. Cellules osseuses",q:"Ostéoblaste : origine, fonction et couplage avec les ostéoclastes",a:`Origine : cellules souches mésenchymateuses. Fonction : synthèse d'ostéoïde (collagène I), minéralisation. Couplage : production d'<strong>OPG</strong> (récepteur-leurre freinant RANKL) → limite la résorption.`},
+  {s:"II. Cellules osseuses",q:"Rôle de l'ostéocyte dans le remodelage osseux",a:`Mécanosenseur enchâssé dans la matrice (>90 % des cellules osseuses). Régule la formation et la résorption via <strong>sclérostine</strong> (inhibiteur Wnt) et <strong>RANKL</strong>.`},
+  {s:"II. Cellules osseuses",q:"Conséquences du blocage excessif de la résorption par les bisphosphonates",a:`Perturbe le cycle de remodelage, retarde la cicatrisation, accumule des micro-dommages → risque d'<span class="hl">ostéonécrose des maxillaires.</span>`},
+  {s:"III. Phases de cicatrisation",q:"Phases séquentielles de la cicatrisation osseuse",a:`<ol><li>Hémostase et caillot (stabilité cruciale).</li><li>Inflammation aiguë (neutrophiles → macrophages).</li><li>Phase proliférative/granulation (angiogenèse VEGF).</li><li>Formation osseuse (os primaire woven).</li><li>Remodelage (os lamellaire, pilotage ostéocytaire).</li></ol>`},
+  {s:"III. Phases de cicatrisation",q:"Rôle du VEGF dans la cicatrisation osseuse",a:`Maestro de la phase de formation : prolifération et migration endothéliale → néovaisseaux. Synergie <strong>VEGF + BMP</strong> maximise la réparation des défauts volumineux. Les anti-VEGF retardent la cicatrisation et augmentent le risque d'ostéonécrose.`},
+  {s:"IV. Applications cliniques",q:"Bonnes pratiques pour l'alvéole post-extractionnelle",a:`Curetage atraumatique, préserver parois et périoste, caillot stable, suture étanche, contrôle infectieux. Le comblement alvéolaire stabilise les dimensions.`},
+  {s:"IV. Applications cliniques",q:"Facteurs de défaillance de l'ostéo-intégration implantaire",a:`Infection (péri-implantite), <strong>charge prématurée excessive</strong>, tabac, diabète, antirésorptifs puissants. Éviter surchauffe (>47-50°C), couple modéré, mise en charge progressive.`},
+];
+C[11]=[
+  {s:"I. Microbiote buccal",q:"Acteurs majeurs des pathologies bucco-dentaires",a:`<ul><li><strong>S. mutans :</strong> synthétise des macromolécules à partir du saccharose → acides → caries.</li><li><strong>P. gingivalis :</strong> complexe rouge, détruit les tissus parodontaux par apoptose, lié à la polyarthrite rhumatoïde.</li><li><strong>F. nucleatum :</strong> cytotoxique, favorise les anaérobies, inhibe la prolifération fibroblastique.</li></ul>`},
+  {s:"I. Microbiote buccal",q:"Qu'est-ce que le biofilm buccal et pourquoi est-il un risque lors des soins ?",a:`Structure de peptidoglycanes, >1 milliard de bactéries par ml. Un soin dentaire mobilise ce foyer infectieux potentiellement massif.`},
+  {s:"II. Antibiothérapie",q:"Traitement de première intention d'une infection dentaire standard",a:`<span class="hl">Amoxicilline 1 g × 2/jour pendant 5 jours.</span> 90 % des prescriptions pourraient être de l'amoxicilline seule. Pour un abcès drainé : 3 jours peuvent suffire.`},
+  {s:"II. Antibiothérapie",q:"Alternatives à l'amoxicilline en cas d'allergie",a:`<ul><li><strong>Allergie non grave :</strong> céphalexine.</li><li><strong>Allergie grave :</strong> clindamycine (prendre avec un aliment) ou doxycycline.</li></ul>`},
+  {s:"III. Péri-implantite",q:"Définir mucosite et péri-implantite et leurs traitements",a:`<ul><li><strong>Mucosite :</strong> inflammation tissus mous sans atteinte osseuse → traitement : <strong>hygiène</strong>, pas d'antibiotiques systématiques. Risque évolution : 18 % (bonne hygiène) à 43 % (mauvaise hygiène).</li><li><strong>Péri-implantite :</strong> mucosite + perte osseuse > 3 mm → antibiothérapie uniquement chez l'immunodéprimé ou à haut risque d'endocardite, 3-5 jours.</li></ul>`},
+  {s:"III. Péri-implantite",q:"L'antibioprophylaxie est-elle recommandée pour la pose d'implants ?",a:`<strong>Non recommandée.</strong> Si utilisée : amoxicilline 2 g en prise unique <strong>1 heure avant le geste</strong>, sans poursuite après.`},
+  {s:"IV. Complications graves",q:"Complications graves des infections dentaires et antibiotiques associés",a:`<ul><li><strong>Cellulite orbitaire :</strong> Augmentin, risque de cécité.</li><li><strong>Thrombophlébite du sinus caverneux :</strong> Augmentin 4-6 semaines.</li><li><strong>Extension médiastinale :</strong> mortalité 4-8 %, favorisée par les AINS.</li><li><strong>Abcès cérébral :</strong> céphalosporine 3G + métronidazole 6 semaines.</li></ul>`},
+  {s:"V. Patients à risque",q:"Recommandations pour les patients sous bisphosphonates",a:`Pour l'ostéoporose : pas de sur-risque d'ONM sauf foyer infectieux. Protocole : amoxicilline dès la <strong>veille de l'intervention</strong>, poursuivre jusqu'à cicatrisation muqueuse complète.`},
+  {s:"V. Patients à risque",q:"Protocole d'antibioprophylaxie pour les patients à haut risque d'endocardite",a:`Groupes à haut risque : antécédent d'endocardite, prothèses valvulaires, cardiopathies congénitales cyanogènes. Protocole : <strong>amoxicilline 2 g en une seule prise avant l'acte.</strong> Allergie : clindamycine.`},
+];
+C[12]=[
+  {s:"I. Anatomie des sinus",q:"Rôle de l'ethmoïde comme carrefour des sinus",a:`Sinus central : <strong>tous les autres sinus se drainent finalement via l'ethmoïde.</strong> Un comblement de l'ethmoïde entraîne un comblement de tous les sinus. Interfaces : odorat (médiane), base du crâne (supérieure), orbites (latérale).`},
+  {s:"I. Anatomie des sinus",q:"Localisation et importance de l'ostium maxillaire",a:`<strong>Partie supérieure du sinus</strong> (position haute). Le matériau de greffe <span class="hl">ne risque pas de l'obstruer.</span>`},
+  {s:"II. Imagerie",q:"Comparer Cone Beam et scanner pour l'évaluation sinusienne",a:`<ul><li><strong>Cone Beam :</strong> disponible en cabinet, moins irradiant, excellent pour l'os. Limitation : souvent limité au plancher maxillaire.</li><li><strong>Scanner (TDM) :</strong> standard hospitalier, injection de contraste possible, analyse os et tissus mous.</li></ul>`},
+  {s:"III. Anomalies non pathologiques",q:"Kystes sous-muqueux du plancher maxillaire",a:`Présents chez ~⅓ de la population. Aucune incidence sur le fonctionnement du sinus. <span class="hl">Pas de contre-indication à la pose d'implant.</span> Pas d'intervention nécessaire.`},
+  {s:"III. Anomalies non pathologiques",q:"Concha bullosa : fréquence et importance clinique",a:`Pneumatisation du cornet moyen. <strong>50 % des patients.</strong> <span class="hl">Quasiment jamais pathologique.</span>`},
+  {s:"IV. Sinusite d'origine dentaire",q:"Proportion des sinusites maxillaires chroniques d'origine dentaire",a:`Plus de <strong>deux tiers</strong> ont une cause dentaire. Souvent polymicrobiennes (anaérobies, streptocoques) et plus virulentes.`},
+  {s:"IV. Sinusite d'origine dentaire",q:"Quand un traitement sinusal direct est-il indiqué après traitement dentaire ?",a:`<ul><li>Corps étranger dans le sinus.</li><li>Fistule bucco-sinusienne persiste plus de <strong>3 semaines</strong> après avulsion.</li><li>Comblement total + symptômes importants persistent plus d'<strong>1 mois</strong> après traitement dentaire.</li></ul>`},
+  {s:"IV. Pathologies spécifiques",q:"Aspergillome sinusien et relation avec les corps étrangers dentaires",a:`Les spores d'Aspergillus se développent sur les corps inertes comme la <strong>pâte dentaire</strong>. Conduit « à coup sûr » à une chirurgie <strong>10 à 20 ans plus tard.</strong> Traitement : toujours chirurgical.`},
+  {s:"IV. Pathologies spécifiques",q:"Polypose naso-sinusienne : prévalence et traitement",a:`<strong>5 % de la population.</strong> Débute dans l'ethmoïde. Traitement médical : lavage de nez + corticoïdes locaux à vie. Chirurgie si insuffisant.`},
+  {s:"V. Implants et sinus",q:"Gestion d'un implant stable dépassant dans le sinus maxillaire",a:`Option 1 : retirer l'implant. Option 2 (compromis) : <strong>méatotomie</strong> en conservant l'implant avec information du patient sur le risque de macération persistante.`},
+];
+C[13]=[
+  {s:"I. Principes généraux",q:"Deux types de cicatrisation et leurs différences",a:`<ul><li><strong>Première intention :</strong> bords suturés bord à bord, aucune structure exposée. Cible principale.</li><li><strong>Seconde intention :</strong> cicatrisation à l'air libre, délibérée (greffes conjonctives, lambeaux déplacés). Plus douloureuse.</li></ul>`},
+  {s:"I. Principes généraux",q:"Trois risques anatomiques majeurs lors des incisions",a:`Le <strong>foramen mentonnier</strong>, le <strong>nerf lingual</strong> et l'<strong>artère palatine</strong>.`},
+  {s:"I. Principes généraux",q:"Règle fondamentale concernant le pédicule d'un lambeau",a:`Plus le lambeau est large, plus son <strong>pédicule doit l'être</strong> pour garantir un apport sanguin suffisant. Pédicule trop étroit → nécrose et cicatrisation de seconde intention.`},
+  {s:"II. Types d'incisions",q:"Incision sulculaire : technique et précautions",a:`Lame orientée vers la dent. Procéder en deux temps depuis le point le plus haut du collet. Tout traumatisme peut entraîner une <strong>récession gingivale ou la perte d'une papille.</strong>`},
+  {s:"II. Types d'incisions",q:"Incision « en H » modifiée et son intérêt",a:`Incision crestale incomplète + mini-décharges. Permet de <strong>préserver les papilles</strong> qui commencent à se reformer (très difficile à régénérer si perdues).`},
+  {s:"II. Types d'incisions",q:"Incision vestibulaire haute et ses avantages",a:`Au-delà de la ligne muco-gingivale. Fermeture <strong>sans aucune tension</strong> (muqueuse alvéolaire très élastique). La gencive kératinisée épaisse coiffe et protège le matériau de comblement.`},
+  {s:"III. Incisions de décharge",q:"Deux règles fondamentales des incisions de décharge",a:`Ne jamais inciser au sommet d'une papille (perte inévitable). Ne jamais inciser au sommet du collet dentaire (récession). Doit s'étendre <strong>au-delà de la ligne muco-gingivale.</strong>`},
+  {s:"III. Incisions de décharge",q:"Précaution pour une décharge au niveau de la canine",a:`La bosse canine crée un risque de rupture des sutures. <strong>Décaler l'incision en position médiale</strong> (ex : face distale de l'incisive latérale).`},
+  {s:"IV. Incision périostée",q:"Technique de l'incision périostée",a:`Lambeau tendu à <strong>90°</strong> par rapport à l'axe de la mâchoire. <strong>Un seul trait continu</strong> sur toute la longueur, avant la ligne muco-gingivale. Seulement la <strong>pointe de la lame (~0,5 mm)</strong> pour ne pas perforer le lambeau.`},
+  {s:"V. Techniques de suture",q:"Principaux types de points de suture et leurs indications",a:`<ul><li><strong>Point simple (nœud à plat) :</strong> base indispensable.</li><li><strong>Matelassier horizontal :</strong> traction contrôlée, plaquage du lambeau.</li><li><strong>Point d'ancrage apical :</strong> au-delà de la ligne muco-gingivale, applique tension tout en laissant la ligne d'incision sans tension.</li><li><strong>Surjet :</strong> esthétique mais risqué si un point saute.</li></ul>`},
+  {s:"V. Techniques de suture",q:"Règle fondamentale du contact tissulaire pour une cicatrisation de première intention",a:`Contact <strong>conjonctif contre conjonctif</strong> requis. Épithélium-épithélium ou épithélium-conjonctif → cicatrisation déficiente.`},
+  {s:"V. Techniques de suture",q:"Lambeau d'avancée linguale (technique de Urban / Sausage Technique)",a:`Guidé par la ligne mylo-hyoïdienne. Lambeau par tunnellisation pour protéger le nerf lingual. Incision périostée linguale au-dessus des fibres du mylo-hyoïdien. Permet une laxité linguale considérable pour couvrir des greffes volumineuses.`},
+];
+C[14]=[
+  {s:"I. Fondements biologiques",q:"Différence de vascularisation dent naturelle vs implant",a:`Dent : 3 sources vasculaires (gingivale, intra-osseuse, desmodontale). Implant : 2 sources. Vascularisation réduite → cicatrisation plus difficile + vulnérabilité à la péri-implantite.`},
+  {s:"I. Fondements biologiques",q:"Règle sur l'épaisseur osseuse vestibulaire autour d'un implant",a:`Minimum <strong>2 à 3 mm</strong> d'épaisseur osseuse vestibulaire. Une fine paroi (0,2 mm) sans vascularisation interne <span class="hl">se résorbera inévitablement.</span>`},
+  {s:"II. Planification et sens clinique",q:"Pourquoi est-il déconseillé aux novices de commencer exclusivement avec des guides chirurgicaux ?",a:`Empêche de développer la <strong>sensation clinique</strong> nécessaire pour discerner la qualité de l'os. La pose manuelle apprend à interpréter les signaux du forage (patinage, échauffement, résistance).`},
+  {s:"II. Planification et sens clinique",q:"Danger du torque excessif lors de la pose d'un implant",a:`Torque excessif dans un os dense → <strong>échauffement, compression, micro-fissures</strong> → douleurs intenses, retard de cicatrisation, perte possible de l'implant.`},
+  {s:"II. Planification et sens clinique",q:"Courbe de stabilité implantaire et phase critique",a:`Stabilité primaire chute dans les premières semaines. <strong>Phase critique entre 2 et 3 semaines</strong> : point le plus bas — ne rien manipuler. Stabilité secondaire reprend à partir de la 4ème-5ème semaine.`},
+  {s:"III. ROG — Principes",q:"Principes biologiques fondamentaux de la greffe osseuse",a:`<ul><li><strong>Vascularisation :</strong> provoquer un saignement par perforations de l'os receveur.</li><li><strong>Stabilité du greffon :</strong> pas de mouvement possible.</li><li><strong>Fermeture sans tension :</strong> condition sine qua non.</li></ul>`},
+  {s:"IV. ROG — Biomatériaux",q:"Comparer les quatre types de greffons osseux",a:`<ul><li><strong>Autologue :</strong> ostéogénique + ostéo-inducteur + ostéoconducteur. Or standard. Second site opératoire.</li><li><strong>Allogénique :</strong> ostéoconducteur uniquement. Intégration lente, résorption importante.</li><li><strong>Xénogénique :</strong> très bonne stabilité volumique, ostéoconducteur uniquement.</li><li><strong>Combiné :</strong> autologue (potentiel biologique) + biomatériau (stabilité volumique) = souvent la meilleure solution.</li></ul>`},
+];
+C[15]=[
+  {s:"I. Composition de l'os",q:"Composition organo-minérale de l'os natif",a:`<ul><li><strong>Matrice organique (~30 %) : collagène</strong> → essentiel du volume, souplesse, résistance à la traction, adhésion cellulaire.</li><li><strong>Phase minérale (~70 %) : hydroxyapatite</strong> → essentiel du poids et de la densité, rigidité, résistance à la compression.</li></ul>`},
+  {s:"I. Propriétés fondamentales",q:"Comment la granulométrie des particules influence-t-elle l'ostéoconduction ?",a:`Particules larges → bonne porosité → infiltration vasculaire en profondeur. Particules fines → composite dense → ostéoconduction limitée. <strong>Pâtes osseuses : ostéoconduction quasi nulle.</strong>`},
+  {s:"I. Propriétés fondamentales",q:"Distinction pertinente entre les substituts osseux selon leur composition",a:`Non pas « synthétique vs xénogreffe » mais <strong>matériau purement minéral vs matériau organo-minéral (avec collagène).</strong> La présence de collagène influence la stabilisation du caillot et le potentiel de remodelage.`},
+  {s:"II. Remodelage",q:"Distinguer matériaux remodelables et non remodelables",a:`<ul><li><strong>Non remodelables :</strong> hydroxyapatite pure (sinterisation >600°C) → structure très cristalline → ostéoclastes inefficaces → reste à vie. Avantage : <strong>stabilité volumique.</strong></li><li><strong>Remodelables :</strong> hydroxyapatite + collagène préservé → résorbé et remplacé par os neuf → peut obtenir <strong>100 % d'os vital.</strong> Risque : perte de volume si résorption > formation.</li></ul>`},
+  {s:"II. Remodelage",q:"Pourquoi la sinterisation à haute température rend-elle un matériau non remodelable ?",a:`Transforme l'hydroxyapatite en une <strong>structure très cristalline et résistante</strong> (analogue graphite → diamant) → activité acide des ostéoclastes inefficace.`},
+  {s:"III. Stratégies cliniques",q:"Trois stratégies pour combiner qualité remodelable et maintien du volume",a:`<ul><li><strong>Surgreffe :</strong> plus de matériau en anticipant la résorption.</li><li><strong>Mélange (composite graft) :</strong> allogreffe (remodelable) + xénogreffe minérale (armature).</li><li><strong>Protection mécanique :</strong> membranes armées titane, vis de tente, plaques d'ostéosynthèse.</li></ul>`},
+  {s:"III. Stratégies cliniques",q:"Choix du matériau selon le type de défaut",a:`<ul><li><strong>Défaut contenu et protégé</strong> (alvéole intacte) → matériau <strong>remodelable</strong> pour maximiser la qualité.</li><li><strong>Augmentation horizontale/verticale soumise à des contraintes</strong> → matériau <strong>non remodelable</strong> ou protection mécanique.</li></ul>`},
+  {s:"III. Allogreffes",q:"Contexte réglementaire des allogreffes en cabinet libéral en France",a:`Autorisé <strong>depuis 2018.</strong> Arrêté du Conseil d'État d'<strong>avril 2025 :</strong> les receveurs d'allogreffes dentaires ne sont plus exclus du don du sang.`},
+];
+C[16]=[
+  {s:"I. Fondements biologiques",q:"Conséquences de l'édentement sur l'os alvéolaire",a:`L'os alvéolaire est « dent-dépendant » : il <strong>se résorbe progressivement</strong> après extraction. Des déséquilibres articulaires (ATM) et occlusaux peuvent aussi survenir.`},
+  {s:"I. Fondements biologiques",q:"Différence de vascularisation entre maxillaire et mandibule",a:`<ul><li><strong>Mandibule (os dense, type I) :</strong> système <strong>intra-osseux (endostéal) prédominant.</strong></li><li><strong>Maxillaire (os spongieux, type IV) :</strong> système <strong>extra-osseux (périosté) plus important.</strong></li></ul>`},
+  {s:"II. Analyse pré-opératoire",q:"Pourquoi l'implantologie est-elle une discipline chirurgicale à visée prothétique ?",a:`Anesthésie, incision, forage, sutures = chirurgie. Succès reposant sur les principes chirurgicaux : respecter les tissus (vascularisation) et travailler dans des conditions d'asepsie.`},
+  {s:"II. Analyse pré-opératoire",q:"Pourquoi ne pas se fier à la seule palpation de la crête osseuse ?",a:`Une gencive épaisse peut masquer une crête fine. L'analyse CBCT multiplanaire est indispensable. Préciser sur l'ordonnance de « rechercher les obstacles et variations anatomiques ».`},
+  {s:"III. Reconstruction osseuse",q:"Qualité morphologique requise pour un greffon osseux",a:`Corticale d'au moins <strong>2 mm</strong> pour permettre une fixation stable avec des vis d'ostéosynthèse. Des <strong>greffons sur mesure (CAD/CAM)</strong> modélisés à partir du CBCT sont aussi possibles.`},
+  {s:"III. Reconstruction osseuse",q:"Pourquoi est-il faux que les substituts osseux soient équivalents à l'os autogène ?",a:`L'os autogène est le seul à être ostéogénique (cellules vivantes). Les substituts sont uniquement ostéoconducteurs. La meilleure approche combine souvent <strong>un peu d'os autogène mélangé à un substitut.</strong>`},
+  {s:"IV. Techniques spécifiques",q:"Technique de Summers pour le sinus lift crestal et risque principal",a:`Ostéotomes + maillet. Risque principal : <strong>VPPB</strong> (vibrations perturbant l'oreille interne). Antécédents de vertiges = <strong>contre-indication.</strong> Alternative : Intralift (ultrasons).`},
+  {s:"IV. Techniques spécifiques",q:"Trois utilisations du PRF",a:`« Sticky Bone » (mélange avec greffon pour cohésion), membrane de PRF (protection du site), PRF liquide (hydratation des greffons). Favorise une cicatrisation plus rapide et de meilleure qualité.`},
+];
+C[17]=[
+  {s:"I. Physiopathologie",q:"Mécanisme du diabète de type 1",a:`Maladie <strong>auto-immune</strong> : <strong>lymphocytes T cytotoxiques</strong> détruisent les cellules bêta des îlots de Langerhans → carence absolue en insuline. Facteurs déclenchants : susceptibilité génétique + infection virale. Révélation souvent <strong>brutale.</strong>`},
+  {s:"I. Physiopathologie",q:"Évolution naturelle du diabète de type 2",a:`<ol><li>Insulinorésistance (surpoids androïde, sédentarité) → pancréas compense → glycémie normale.</li><li>Épuisement progressif → glycémie augmente.</li><li>Aggravation avec le vieillissement → adaptation du traitement ~tous les 5 ans.</li></ol>`},
+  {s:"II. Suivi glycémique",q:"HbA1c : définition et cibles thérapeutiques HAS",a:`Mesure le <strong>% de sucre fixé sur l'hémoglobine → glycémie moyenne sur 3 mois.</strong> Cibles : standard <strong>< 7 %</strong> ; stricte (< 6,5 %) si patient jeune sans comorbidités ; assouplie (< 8-9 %) si patient âgé.`},
+  {s:"II. Suivi glycémique",q:"Correspondances glycémiques de l'HbA1c et conclusion de l'étude ACCORD",a:`HbA1c 7 % ≈ glycémie 1,5 g/L. HbA1c 8 % ≈ glycémie 1,8 g/L. L'étude ACCORD a montré une surmortalité dans le groupe traité très intensivement → <strong>ne pas s'acharner à atteindre une HbA1c très basse.</strong>`},
+  {s:"III. Complications",q:"Complications aiguës du diabète et mécanismes",a:`<ul><li><strong>Acidocétose :</strong> carence totale en insuline (T1) → corps cétoniques → acidification.</li><li><strong>Coma hyperosmolaire :</strong> T2, déshydratation massive.</li><li><strong>Hypoglycémie :</strong> sueurs, tremblements, puis comportement bizarre → <strong>tout trouble du comportement inexpliqué chez un diabétique = suspecter hypoglycémie.</strong></li></ul>`},
+  {s:"III. Complications",q:"Complications chroniques microvasculaires et macrovasculaires",a:`<ul><li><strong>Microangiopathie :</strong> rétinopathie (laser), néphropathie (dialyse).</li><li><strong>Macroangiopathie :</strong> athérosclérose accélérée → infarctus, AVC, artériopathie des membres inférieurs (<span class="hl">risque d'amputation × 7</span>).</li><li><strong>Neuropathie :</strong> pied diabétique = neuropathie + artériopathie + infection → mal perforant plantaire.</li></ul>`},
+  {s:"IV. Lien diabète — santé bucco-dentaire",q:"Mécanismes par lesquels le diabète aggrave la maladie parodontale",a:`Ischémie (micro-angiopathie gingivale → hypoxie + retard de cicatrisation), inflammation/immunodépression (dysbiose), stress oxydatif (AGEs → altération du collagène). Risque de maladie parodontale <strong>2 à 3 fois plus élevé.</strong>`},
+  {s:"IV. Lien diabète — santé bucco-dentaire",q:"Lien bidirectionnel entre parodontite et diabète",a:`Cercle vicieux : parodontite → <strong>inflammation chronique systémique</strong> → <strong>résistance à l'insuline accrue</strong> → déséquilibre du diabète. Le traitement efficace de la parodontite peut améliorer l'HbA1c (<strong>baisse démontrée</strong>).`},
+];
+C[18]=[
+  {s:"I. Spectre de la distorsion",q:"Distinguer erreur méthodologique, embellissement (zone grise) et fraude avérée",a:`<ul><li><strong>Erreur méthodologique :</strong> sans intention malveillante (ex : calculs d'effectifs a posteriori).</li><li><strong>Zone grise :</strong> données non inventées mais présentées de manière flatteuse (ex : focaliser sur un critère secondaire positif).</li><li><strong>Fraude avérée :</strong> fabrication (invention), falsification (manipulation) ou plagiat.</li></ul>`},
+  {s:"II. Biais de publication",q:"Définir le biais de publication et quantifier son impact",a:`Tendance à publier préférentiellement les résultats <strong>positifs et statistiquement significatifs.</strong> <strong>50 % des études cliniques</strong> ne sont jamais publiées. Étude Turner sur les antidépresseurs : <span class="hl">surestimation de l'effet du traitement de 30 %</span> dans les méta-analyses.`},
+  {s:"II. Biais de publication",q:"Origines multifactorielles du biais de publication",a:`<ul><li><strong>Auteurs/chercheurs :</strong> moins de motivation à rédiger un article avec des résultats négatifs.</li><li><strong>Revues scientifiques :</strong> un article positif est recommandé pour publication à 97 % vs 80 % pour un négatif pour un même protocole.</li></ul>`},
+  {s:"III. Biais de rapport sélectif",q:"Décrire le biais de rapport sélectif et ses mécanismes",a:`Ne rapporter qu'une partie des résultats en privilégiant les significatifs. Mécanismes : omission de critères pré-spécifiés, omission des effets indésirables, changement du statut d'un critère (secondaire positif → critère principal).`},
+  {s:"III. Biais de rapport sélectif",q:"Affaire Medtronic (rhBMP-2) comme exemple de rapport sélectif",a:`Autorisation en 2002. Les chirurgiens ont constaté des effets secondaires <strong>10 à 50 fois plus fréquents</strong> que ceux rapportés. Ré-analyse : <span class="hl">seuls 10 à 28 % des effets indésirables connus de l'industriel avaient été rapportés</span>.`},
+  {s:"III. Biais de rapport sélectif",q:"Affaire du Vioxx comme exemple de rapport sélectif",a:`Les données publiées pour l'AMM avaient été <strong>tronquées à un mois post-traitement</strong>. Or, le sur-risque cardiovasculaire apparaissait principalement <strong>après cette période</strong>, masquant un risque majeur.`},
+  {s:"IV. Le « Spin »",q:"Définir le « Spin » et donner un exemple",a:`Stratégies de rédaction pour donner une interprétation plus favorable que les données ne le justifient. Exemple : conclure à un traitement « efficace et durable » et « safe » dans un petit essai (34 patients) sans avoir évalué la tolérance.`},
+  {s:"V. Moyens de lutte",q:"Outils pour lutter contre les biais de publication et de rapport sélectif",a:`<ul><li><strong>Registres publics</strong> (ex : ClinicalTrials.gov) : déclaration a priori du protocole.</li><li><strong>Engagement des revues :</strong> publier davantage d'essais négatifs, accès aux données individuelles.</li><li><strong>Autorités de santé :</strong> analysent l'ensemble de la littérature (publiée + non publiée, rapports internes) avant d'émettre des recommandations.</li></ul>`},
+];
+
+/* ═══════════════ STATE ═══════════════ */
+let ST={deck:[],failed:[],okCount:0,total:0,cur:0,allCards:[]};
+const saved=JSON.parse(localStorage.getItem('done-ch')||'{}');
+
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+
+/* ═══════════════ HOME ═══════════════ */
+function buildHome(){
+  const g=document.getElementById('home-grid');g.innerHTML='';
+  CHAPTERS.forEach(ch=>{
+    const d=document.createElement('div');
+    d.className='card'+(saved[ch.id]?' done':'');d.dataset.chid=ch.id;
+    d.innerHTML=`
+      <div class="card-hdr">
+        <span class="card-num">${ch.num}</span>
+        <button class="done-tgl" onclick="toggleDone(event,${ch.id})">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Terminé
+        </button>
+      </div>
+      <span class="card-title">${ch.title}</span>
+      <div class="card-ftr">
+        <span class="card-tag">${ch.tag}</span>
+        <span class="card-arr"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 6h7M6.5 3l3 3-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>`;
+    d.addEventListener('click',e=>{if(e.target.closest('.done-tgl'))return;openChapter(ch.id)});
+    g.appendChild(d);
+  });
+  updateHomeProgress();
+}
+
+function toggleDone(e,id){
+  e.preventDefault();e.stopPropagation();
+  saved[id]=!saved[id];localStorage.setItem('done-ch',JSON.stringify(saved));
+  document.querySelector(`.card[data-chid="${id}"]`).classList.toggle('done',saved[id]);
+  updateHomeProgress();
+}
+
+function updateHomeProgress(){
+  const n=Object.values(saved).filter(Boolean).length;
+  document.getElementById('h-prog-txt').textContent=`${n} / 18 chapitres terminés`;
+  document.getElementById('h-prog-fill').style.width=`${(n/18)*100}%`;
+}
+
+/* ═══════════════ CHAPTER ═══════════════ */
+function openChapter(id){
+  const ch=CHAPTERS.find(c=>c.id===id);
+  document.getElementById('view-home').style.display='none';
+  document.getElementById('view-chapter').style.display='block';
+  window.scrollTo(0,0);
+  document.getElementById('ch-lbl-num').textContent=`Chapitre ${ch.num}`;
+  document.getElementById('ch-title').innerHTML=ch.title;
+  const cards=C[id]||[];
+  if(!cards.length){
+    document.getElementById('fc-el').style.display='none';
+    document.querySelector('.nav-btns').style.display='none';
+    document.getElementById('ch-empty').classList.add('visible');
+    document.getElementById('ch-empty').innerHTML='<div class="empty-icon">🚧</div><div class="empty-title">Contenu à venir</div><div class="empty-sub">Les cartes de ce chapitre seront ajoutées prochainement.</div>';
+    return;
+  }
+  document.getElementById('fc-el').style.display='';
+  document.querySelector('.nav-btns').style.display='';
+  document.getElementById('ch-empty').classList.remove('visible');
+  ST={deck:shuffle(cards),failed:[],okCount:0,total:cards.length,cur:0,allCards:cards};
+  showCard();
+}
+
+function goHome(){
+  document.getElementById('view-chapter').style.display='none';
+  document.getElementById('view-quiz').style.display='none';
+  document.getElementById('view-home').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function showCard(){
+  const card=ST.deck[ST.cur];
+  if(!card)return;
+  const inner=document.getElementById('fc-inner');
+  inner.style.transition='none';
+  document.getElementById('fc-el').classList.remove('flipped');
+  setTimeout(()=>{inner.style.transition=''},10);
+  document.getElementById('fc-tag').textContent=card.s;
+  document.getElementById('fc-q').textContent=card.q;
+  document.getElementById('fc-a').innerHTML=card.a;
+  document.getElementById('nav-count').textContent=`${ST.cur+1} / ${ST.deck.length}`;
+  document.getElementById('btn-prev').disabled=ST.cur===0;
+  document.getElementById('btn-next').disabled=ST.cur===ST.deck.length-1;
+  updateChUI();
+}
+
+function prevCard(){if(ST.cur>0){ST.cur--;showCard()}}
+function nextCard(){if(ST.cur<ST.deck.length-1){ST.cur++;showCard()}}
+
+document.getElementById('fc-el').addEventListener('click',function(e){
+  if(e.target.closest('.btn-act'))return;
+  this.classList.toggle('flipped');
+});
+
+function markOk(){
+  ST.okCount++;
+  ST.deck.splice(ST.cur,1);
+  if(ST.deck.length===0){showEmpty();return;}
+  if(ST.cur>=ST.deck.length)ST.cur=ST.deck.length-1;
+  showCard();
+}
+
+function markFail(){
+  const card=ST.deck.splice(ST.cur,1)[0];
+  ST.failed.push(card);
+  if(ST.deck.length===0){showEmpty();return;}
+  if(ST.cur>=ST.deck.length)ST.cur=ST.deck.length-1;
+  showCard();
+}
+
+function showEmpty(){
+  document.getElementById('fc-el').style.display='none';
+  document.querySelector('.nav-btns').style.display='none';
+  const em=document.getElementById('ch-empty');
+  em.classList.add('visible');
+  document.getElementById('score-row').innerHTML=
+    `<span class="score-badge b-ok">${ST.okCount} maîtrisées ✓</span><span class="score-badge b-fail">${ST.failed.length} à revoir ✗</span>`;
+  updateChUI();
+}
+
+function chRestart(all){
+  const toRetry=all?[...ST.allCards]:(ST.failed.length>0?[...ST.failed]:[...ST.allCards]);
+  document.getElementById('fc-el').style.display='';
+  document.querySelector('.nav-btns').style.display='';
+  document.getElementById('ch-empty').classList.remove('visible');
+  ST.deck=shuffle(toRetry);ST.failed=[];
+  if(all)ST.okCount=0;
+  ST.cur=0;showCard();
+}
+
+function updateChUI(){
+  const rem=ST.deck.length,total=ST.total;
+  document.getElementById('ch-pf').style.width=`${(ST.okCount/total)*100}%`;
+  document.getElementById('ch-pt').textContent=`${ST.okCount} / ${total}`;
+  document.getElementById('b-rem').textContent=`${rem} restante${rem>1?'s':''}`;
+  document.getElementById('b-ok').textContent=`${ST.okCount} ✓`;
+  document.getElementById('b-fail').textContent=`${ST.failed.length} ✗`;
+}
+
+/* ═══════════════════════════════════════════════════
+   QUIZ FINAL — banque de questions type examen
+   Inspirée des annales DUM 291 (sujet 20/06/2025)
+═══════════════════════════════════════════════════ */
+const QUIZ_BANK = [
+
+  /* ── SINUS MAXILLAIRE ── */
+  {s:"Sinus maxillaire — Vascularisation",
+   q:"Décrivez la vascularisation artérielle du sinus maxillaire (trajets, origines, anastomoses).",
+   a:`<strong>Deux artères principales :</strong><ul>
+   <li><strong>Artère alvéolaire postéro-supérieure :</strong> branche de l'artère maxillaire, pénètre la tubérosité → vascularise la paroi postéro-latérale du sinus et les molaires.</li>
+   <li><strong>Artère infra-orbitaire :</strong> autre branche de l'artère maxillaire, chemine dans le plancher de l'orbite → sort par le foramen infra-orbitaire.</li>
+   </ul>
+   <strong>Anastomose alvéolo-antrale (AAA) :</strong> anastomose entre ces deux artères, dans l'épaisseur de la paroi latérale du sinus. <span class="hl">Risque hémorragique lors du sinus lift par voie latérale.</span> Visible sur CBCT comme un canal intra-osseux.`},
+
+  {s:"Sinus maxillaire — Variations muqueuses et osseuses",
+   q:"Énoncer les variations muqueuses et osseuses du sinus maxillaire en citant pour chacune la conséquence clinique lors de l'abord latéral du sinus.",
+   a:`<strong>Variations osseuses :</strong>
+   <ul><li><strong>Septa de Underwood (cloisons osseuses) :</strong> présents dans ~⅓ des cas. La membrane est très fine et adhérente à leur sommet → <span class="hl">risque très élevé de perforation lors du décollement.</span> Conduite : réaliser le volet entre deux septa. En cas de déchirure large, abraser le septum et différer la greffe.</li>
+   <li><strong>AAA de gros calibre :</strong> risque hémorragique important → peut compromettre la visibilité et provoquer une déchirure de la membrane.</li></ul>
+   <strong>Variations muqueuses :</strong>
+   <ul><li><strong>Épaississement muqueux modéré / sinusite chronique :</strong> pas une contre-indication — la muqueuse épaissie est plus résistante et plus facile à décoller.</li>
+   <li><strong>Niveau hydro-aérique (sinusite aiguë) :</strong> <span class="hl">contre-indication formelle</span> à l'intervention — traiter la sinusite avant tout.</li>
+   <li><strong>Kyste / polype sous-muqueux :</strong> pas une contre-indication — disparaît souvent après le comblement.</li></ul>`},
+
+  {s:"Sinus maxillaire — Drainage des sinus paranasaux",
+   q:"Citez les voies de drainage des sinus paranasaux.",
+   a:`Les sinus paranasaux se drainent via le <strong>méat moyen</strong> et le <strong>méat supérieur</strong> des fosses nasales :<ul>
+   <li><strong>Méat moyen :</strong> draine le sinus maxillaire, le sinus frontal et les cellules ethmoïdales antérieures.</li>
+   <li><strong>Méat supérieur :</strong> draine les cellules ethmoïdales postérieures et le sinus sphénoïdal.</li>
+   </ul>
+   <strong>Point clé :</strong> l'ethmoïde est le carrefour central — un comblement de l'ethmoïde entraîne un comblement de tous les sinus.`},
+
+  {s:"Sinus maxillaire — Ostium",
+   q:"Quelle est la position de l'ostium du sinus maxillaire et quelle est son importance clinique en implantologie ?",
+   a:`L'ostium est situé en <strong>position haute</strong>, sous le cornet nasal moyen. Sa position haute est favorable pour les comblements de sinus car le <span class="hl">matériau de greffe ne risque pas de l'obstruer</span>. Toute chirurgie sinusienne doit réaliser une <strong>méatotomie</strong> (ouverture de l'ostium) pour assurer le drainage — réaliser un geste sans ouvrir la voie de drainage est une faute.`},
+
+  {s:"Sinus maxillaire — Membrane de Schneider",
+   q:"Décrivez la membrane de Schneider : composition, capacités biologiques et conséquences cliniques.",
+   a:`<strong>Membrane respiratoire</strong> (muqueuse pseudo-stratifiée ciliée) tapissant le sinus maxillaire. <span class="hl">Elle ne possède aucune capacité ostéogénique.</span> Le matériau de greffe doit donc être placé sous cette membrane au contact de l'os. Sa perforation lors du sinus lift est la complication peropératoire la plus fréquente ; une petite perforation peut être fermée avec une membrane résorbable, une grande perforation impose d'arrêter et de différer.`},
+
+  /* ── DIABÈTE ── */
+  {s:"Diabète — Gravité de la maladie",
+   q:"Pourquoi le diabète peut-il être une maladie grave ? Développez les mécanismes et conséquences.",
+   a:`Le diabète (hyperglycémie chronique ≥ 1,26 g/L à jeun) est grave pour plusieurs raisons :<br><br>
+   <strong>Complications aiguës :</strong><ul>
+   <li><strong>Acidocétose (T1) :</strong> carence absolue en insuline → brûlure des graisses → corps cétoniques → acidification du sang → coma.</li>
+   <li><strong>Coma hyperosmolaire (T2) :</strong> déshydratation massive.</li>
+   <li><strong>Hypoglycémie (traitement) :</strong> trouble du comportement inexpliqué → coma.</li>
+   </ul>
+   <strong>Complications chroniques :</strong><ul>
+   <li><strong>Microangiopathie :</strong> rétinopathie (cécité), néphropathie (dialyse).</li>
+   <li><strong>Macroangiopathie :</strong> infarctus, AVC, artériopathie des membres inférieurs (risque d'amputation × 7).</li>
+   <li><strong>Neuropathie :</strong> pied diabétique → mal perforant plantaire → amputation.</li>
+   </ul>
+   <strong>En odontologie :</strong> retard de cicatrisation, risque infectieux accru, maladie parodontale 2 à 3 fois plus fréquente.`},
+
+  {s:"Diabète — Lien avec la maladie parodontale",
+   q:"Décrivez le lien bidirectionnel entre diabète et maladie parodontale.",
+   a:`<strong>Diabète → parodontite :</strong> micro-angiopathie gingivale (ischémie, hypoxie), immunodépression, dysbiose du microbiote, production d'AGEs (altèrent le collagène et la résorption osseuse). Risque de maladie parodontale <strong>2 à 3 fois plus élevé.</strong><br><br>
+   <strong>Parodontite → diabète :</strong> la parodontite est une source d'inflammation chronique systémique → augmente la résistance à l'insuline → déséquilibre le contrôle glycémique.<br><br>
+   <strong>Preuve clinique :</strong> le traitement efficace de la parodontite permet une <span class="hl">baisse de l'HbA1c démontrée</span> dans plusieurs études.`},
+
+  {s:"Diabète — HbA1c",
+   q:"Qu'est-ce que l'HbA1c ? Quelles sont les cibles thérapeutiques et leur justification ?",
+   a:`L'HbA1c mesure le <strong>pourcentage de sucre fixé sur l'hémoglobine</strong>, reflétant la glycémie moyenne sur les <strong>3 mois précédents</strong>.<br><br>
+   <strong>Cibles (HAS) :</strong><ul>
+   <li><strong>Standard (&lt;7 %) :</strong> majorité des patients T2.</li>
+   <li><strong>Stricte (&lt;6,5 %) :</strong> patient jeune, diabète récent, sans comorbidités, si objectif atteint facilement.</li>
+   <li><strong>Assouplie (&lt;8-9 %) :</strong> patient âgé, comorbidités sévères, espérance de vie limitée.</li>
+   </ul>
+   L'étude ACCORD a montré une <strong>surmortalité</strong> dans le groupe traité très intensivement (cible &lt;6%) → ne pas s'acharner.`},
+
+  /* ── COMBLEMENT ALVÉOLAIRE ── */
+  {s:"Comblement alvéolaire — Indications et contre-indications",
+   q:"Ostéoplastie d'une alvéole dentaire avec comblement par biomatériaux : quelles sont les indications et contre-indications ?",
+   a:`<strong>Indications principales :</strong><ul>
+   <li>Secteur antérieur (enjeu esthétique majeur).</li>
+   <li>Zones de futurs pontiques (éviter une crête résorbée).</li>
+   <li>Corticales fines ou endommagées (&lt;1 mm).</li>
+   <li>Secteurs postéro-maxillaires (bloquer la pneumatisation sinusienne et potentiellement éviter un sinus lift).</li>
+   <li>Site infectieux après cicatrisation initiale (3 à 5 mois).</li>
+   </ul>
+   <strong>Contre-indications :</strong><ul>
+   <li>Infection active non contrôlée du site.</li>
+   <li>Mauvaise hygiène bucco-dentaire (prérequis à respecter).</li>
+   <li>Pathologie générale non équilibrée (diabète déséquilibré, immunodépression sévère).</li>
+   <li>Tabagisme important non sevré (risque relatif).</li>
+   </ul>`},
+
+  {s:"Comblement alvéolaire — Mode opératoire",
+   q:"Décrivez le mode opératoire d'un comblement alvéolaire par biomatériaux en justifiant chaque étape.",
+   a:`<ol>
+   <li><strong>Extraction atraumatique :</strong> préserver les parois osseuses et le périoste (chaque lésion augmente la résorption).</li>
+   <li><strong>Curetage minutieux de l'alvéole :</strong> éliminer tout tissu de granulation infectieux. Utiliser des loupes pour un nettoyage efficace.</li>
+   <li><strong>Choix du biomatériau :</strong> Bio-Oss Collagène de préférence (trame collagénique favorisant le remaniement osseux et la stabilité du caillot). Pas de greffe sans socket sealing si site infectieux.</li>
+   <li><strong>Mise en place du comblement :</strong> tasser délicatement jusqu'au niveau de la crête osseuse.</li>
+   <li><strong>Fermeture du site (socket sealing) :</strong> greffon gingival palatin circulaire (punch) ou substitut collagénique (Fibro-Gide) pour protéger le biomatériau mécaniquement.</li>
+   <li><strong>Suture hermétique :</strong> minimum 6 points (fil 6/0) pour stabiliser et protéger le caillot.</li>
+   </ol>
+   <strong>Justification biologique :</strong> la stabilité du caillot et la fermeture étanche sont les conditions sine qua non d'une cicatrisation de première intention et d'une ostéoconduction efficace.`},
+
+  /* ── CICATRISATION ET BIOLOGIE OSSEUSE ── */
+  {s:"Biologie osseuse — Ostéo-intégration",
+   q:"Définissez l'ostéo-intégration. Quelles sont les conditions nécessaires à son obtention ?",
+   a:`<strong>Définition :</strong> contact intime et direct de l'os avec la surface de l'implant, sans interposition de tissu fibreux. C'est une forme d'ankylose entre l'os et l'implant.<br><br>
+   <strong>Conditions nécessaires :</strong><ul>
+   <li><strong>Stabilité primaire :</strong> immobilité mécanique initiale (absence de micro-mouvements &gt; 50-100 µm).</li>
+   <li><strong>Biocompatibilité de surface :</strong> état de surface de l'implant (titane/zircone).</li>
+   <li><strong>Contrôle thermique :</strong> éviter la surchauffe (&gt;47-50°C détruit les cellules osseuses).</li>
+   <li><strong>Absence d'infection.</strong></li>
+   <li><strong>Mise en charge progressive :</strong> adaptée à la qualité osseuse.</li>
+   </ul>
+   <strong>Chronologie :</strong> heures (stabilité mécanique) → jours (résorption des zones compressées) → semaines (os immature inter-spires) → mois (os lamellaire mature).`},
+
+  {s:"Biologie osseuse — Cycle de remodelage",
+   q:"Décrivez le cycle de remodelage osseux et ses quatre phases en précisant les acteurs cellulaires.",
+   a:`Le cycle se déroule au sein d'unités multicellulaires de base (BMU) en 4 phases :<ol>
+   <li><strong>Activation :</strong> signal des ostéocytes (mécanosenseurs), activation des ostéoclastes via RANKL.</li>
+   <li><strong>Résorption :</strong> ostéoclastes creusent une lacune (acidification + cathepsines/MMPs).</li>
+   <li><strong>Inversion :</strong> transition, recrutement des ostéoblastes, libération de facteurs de croissance (TGF-β, IGF-1) de la matrice.</li>
+   <li><strong>Formation et minéralisation :</strong> dépôt d'ostéoïde par les ostéoblastes, minéralisation, certains deviennent ostéocytes, retour à la quiescence (cellules bordantes).</li>
+   </ol>
+   <strong>Point clé :</strong> bloquer excessivement la résorption (bisphosphonates) perturbe ce cycle → risque d'ostéonécrose des maxillaires.`},
+
+  {s:"Biologie osseuse — VEGF et angiogenèse",
+   q:"Quel est le rôle du VEGF dans la cicatrisation osseuse ? Quelles en sont les implications cliniques en oncologie ?",
+   a:`Le VEGF est le <strong>facteur clé de l'angiogenèse</strong> lors de la phase de formation : il stimule la prolifération et migration des cellules endothéliales → création de néovaisseaux indispensables à la colonisation du greffon osseux.<br><br>
+   <strong>Synergie VEGF + BMP :</strong> maximise la réparation des défauts de grande taille.<br><br>
+   <strong>Implications en oncologie :</strong> les anti-VEGF (bévacizumab, etc.) utiles en cancérologie retardent la cicatrisation des tissus mous et de l'os → <span class="hl">augmentent le risque d'ostéonécrose des maxillaires.</span> Conduite : éviter les actes invasifs sous traitement anti-angiogénique, coordonner avec l'oncologue.`},
+
+  /* ── GREFFES OSSEUSES ── */
+  {s:"Greffes osseuses — Matériaux",
+   q:"Comparez les différentes catégories de matériaux de greffe osseuse en implantologie : avantages, inconvénients, indications.",
+   a:`<ul>
+   <li><strong>Autogreffe (gold standard) :</strong> ostéogénique + ostéo-inducteur + ostéoconducteur. Biocompatibilité parfaite. Inconvénient : second site opératoire (morbidité), quantité limitée.</li>
+   <li><strong>Allogreffe (os humain de banque) :</strong> pas de site donneur, quantité illimitée. Uniquement ostéoconductrice. Remodelable si collagène préservé. Intégration lente.</li>
+   <li><strong>Xénogreffe (origine animale) :</strong> excellente stabilité volumique. Uniquement ostéoconductrice. Matériaux sinterisés (non remodelables) = maintien d'espace fiable.</li>
+   <li><strong>Alloplastiques (synthétiques) :</strong> phosphates de calcium, hydroxyapatite. Sécurité infectieuse maximale. Non remodelables. Ostéoconduction variable.</li>
+   </ul>
+   <strong>Principe clé :</strong> la distinction pertinente est remodelable (avec collagène) vs non remodelable (purement minéral), non l'origine du greffon.`},
+
+  {s:"Greffes osseuses — Décortications",
+   q:"Pourquoi les décortications sont-elles essentielles lors d'une greffe en bloc ? Justifiez biologiquement.",
+   a:`Les décortications (perforations de l'os cortical receveur) sont <strong>l'étape la plus importante</strong> d'une greffe en bloc.<br><br>
+   <strong>Justification biologique :</strong> elles créent un saignement local qui apporte :<ul>
+   <li><strong>Cellules souches mésenchymateuses (CSM)</strong> qui se différencieront en ostéoblastes.</li>
+   <li><strong>Facteurs de croissance (VEGF, TGF-β)</strong> qui stimulent la revascularisation.</li>
+   <li><strong>Péricytes</strong> qui initient la formation de nouveaux capillaires dans le greffon.</li>
+   </ul>
+   Le succès d'une greffe ne dépend pas de la survie des cellules du greffon, mais de la capacité de l'os du patient à le recoloniser. Il vaut mieux <strong>quelques perforations larges</strong> que de multiples petites.`},
+
+  /* ── ANATOMIE ── */
+  {s:"Anatomie — Nerf alvéolaire inférieur",
+   q:"Décrivez le trajet du nerf alvéolaire inférieur (NAI) et ses implications chirurgicales en implantologie.",
+   a:`<strong>Trajet :</strong> pénètre par l'épine de Spix dans le canal mandibulaire. En région postérieure (ramus) : très <strong>latéral</strong>, proche de la corticale externe. En région molaire/prémolaire : devient plus <strong>profond</strong> et se médialise (proche de la corticale interne).<br><br>
+   <strong>Boucle antérieure :</strong> avant d'émerger par le foramen mentonnier, le nerf peut former une boucle remontant vers l'arrière de plusieurs mm. Un implant trop proche en avant du foramen peut la sectionner même si l'imagerie semble sécurisée.<br><br>
+   <strong>Implications :</strong><ul>
+   <li>Marge de sécurité de <strong>2 mm</strong> par rapport au canal.</li>
+   <li>Analyse CBCT obligatoire avec lecture multiplanaire séquentielle.</li>
+   <li>La lésion du NAI → hypoesthésie/anesthésie définitive de la lèvre inférieure.</li>
+   </ul>`},
+
+  {s:"Anatomie — Artère faciale",
+   q:"Décrivez le trajet de l'artère faciale et les risques chirurgicaux associés.",
+   a:`<strong>Origine :</strong> carotide externe. Passe sous le bord inférieur de la mandibule (en avant du masséter), remonte sinueusement vers l'angle interne de l'œil. Plus basse = plus profonde, superficielle en montant.<br><br>
+   <strong>Branches :</strong> artères labiales inférieure et supérieure, artère nasale latérale.<br><br>
+   <strong>Risques chirurgicaux :</strong><ul>
+   <li>L'artère faciale n'est <strong>jamais sous-périostée</strong> → rester en plan sous-périosté lors d'un abord latéral de la mandibule protège de toute lésion.</li>
+   <li>Une hémorragie avec coagulation extensive au niveau du <strong>rameau marginal du nerf facial</strong> peut provoquer une <span class="hl">paralysie de la lèvre inférieure sans récupération.</span></li>
+   </ul>`},
+
+  {s:"Anatomie — Artère sublinguale",
+   q:"Décrivez le risque vital de l'artère sublinguale lors d'un forage implantaire symphysaire.",
+   a:`<strong>Trajet :</strong> branche de l'artère linguale, court dans le plancher buccal très près de la <strong>face interne (linguale) de la symphyse mandibulaire</strong>.<br><br>
+   <strong>Risque :</strong> la perforation de la corticale linguale lors du forage peut la léser → <span class="hl">hématome disséquant du plancher buccal = urgence vitale par risque d'asphyxie</span> (compression des voies aériennes supérieures).<br><br>
+   <strong>Prévention :</strong> contrôle strict de la longueur et de l'axe du forage. Les <strong>prélèvements osseux bicorticaux dans cette zone sont formellement contre-indiqués.</strong>`},
+
+  /* ── INCISIONS ET LAMBEAUX ── */
+  {s:"Incisions et lambeaux — Principes",
+   q:"Quels sont les principes fondamentaux de la gestion des lambeaux en chirurgie implantaire ? Citez les règles clés.",
+   a:`<ul>
+   <li><strong>Planification de l'incision à la suture :</strong> anticiper la fermeture dès le premier coup de lame.</li>
+   <li><strong>Pédicule nourricier :</strong> plus le lambeau est large, plus le pédicule doit l'être.</li>
+   <li><strong>Contact conjonctif-conjonctif :</strong> indispensable pour une cicatrisation de première intention.</li>
+   <li><strong>Fermeture sans tension :</strong> obtenue par l'étendue du lambeau + l'incision périostée (périoste inextensible).</li>
+   <li><strong>Règles des décharges :</strong> jamais au sommet d'une papille, jamais au sommet du collet.</li>
+   <li><strong>Respect anatomique :</strong> éviter le foramen mentonnier, le nerf lingual, l'artère palatine.</li>
+   </ul>`},
+
+  {s:"Incisions et lambeaux — Incision périostée",
+   q:"Quelle est l'utilité de l'incision périostée et comment la réaliser ?",
+   a:`<strong>Utilité :</strong> obtenir de la laxité du lambeau pour couvrir un volume de greffe sans tension — le périoste étant inextensible, son incision libère le lambeau.<br><br>
+   <strong>Technique :</strong> saisir le lambeau de pleine épaisseur et le tendre à <strong>90°</strong> par rapport à l'axe de la mâchoire. Réaliser un <strong>seul trait continu</strong> sur toute la longueur du lambeau, avant la ligne muco-gingivale, en utilisant uniquement la <strong>pointe de la lame (~0,5 mm)</strong> pour éviter toute perforation du lambeau.`},
+
+  /* ── PÉRI-IMPLANTITE ── */
+  {s:"Péri-implantite — Diagnostic et traitement",
+   q:"Définissez la péri-implantite et décrivez sa prise en charge thérapeutique.",
+   a:`<strong>Définition :</strong> inflammation des tissus péri-implantaires associant une atteinte muqueuse et une <strong>perte osseuse &gt; 3 mm</strong> radiologiquement mesurable.<br><br>
+   <strong>Facteurs de risque :</strong> tabagisme, diabète, parodontopathie préexistante, mauvaise hygiène, excès de ciment.<br><br>
+   <strong>Prise en charge :</strong><ul>
+   <li>Traitement non chirurgical : débridement mécanique + antiseptiques locaux.</li>
+   <li>Antibiothérapie : non systématique — uniquement chez l'immunodéprimé ou à haut risque d'endocardite (3-5 jours).</li>
+   <li>Chirurgie de résection ou de régénération selon l'étendue.</li>
+   <li>En cas d'échec : ablation de l'implant.</li>
+   </ul>
+   <strong>Prévention :</strong> ≥ 2 mm de gencive kératinisée, contrôle de plaque rigoureux, maintenance implantaire régulière.`},
+
+  /* ── ROG / PRINCIPES PASS ── */
+  {s:"ROG — Principes PASS",
+   q:"Décrivez les principes PASS de la régénération osseuse guidée (ROG). Pourquoi chacun est-il indispensable ?",
+   a:`<ul>
+   <li><strong>P — Primary closure :</strong> fermeture primaire étanche. Sans elle, exposition du matériau → colonisation bactérienne → échec de la greffe.</li>
+   <li><strong>A — Angiogenicity :</strong> favoriser la néo-vascularisation du site. Sans vaisseaux, les cellules ne peuvent coloniser le greffon.</li>
+   <li><strong>S — Space maintenance :</strong> maintenir un espace stable et protégé (biomatériau, membrane, mainteneur comme le SpiderGraft). Sans espace, pas de néoformation osseuse.</li>
+   <li><strong>S — Stability :</strong> stabilité primaire de l'implant ET du volume régénéré. Tout micro-mouvement compromet la cicatrisation osseuse.</li>
+   </ul>`},
+
+  /* ── ANTIBIOTHÉRAPIE ── */
+  {s:"Antibiothérapie — Prophylaxie et endocardite",
+   q:"Quelles sont les indications de l'antibioprophylaxie en odontologie ? Détaillez les situations à risque d'endocardite.",
+   a:`<strong>Indications de l'antibioprophylaxie :</strong><ul>
+   <li>Patients à <strong>haut risque d'endocardite infectieuse</strong> lors d'actes à risque élevé (extraction, chirurgie, détartrage, implants) : antécédent d'endocardite, prothèses valvulaires, cardiopathies congénitales cyanogènes.</li>
+   <li>Patients sous <strong>bisphosphonates</strong> nécessitant un geste invasif.</li>
+   <li>Greffes sinusiennes (Augmentin recommandé).</li>
+   </ul>
+   <strong>Non recommandée pour :</strong> la pose d'implants en routine, les simples valvulopathies, les porteurs de pacemakers.<br><br>
+   <strong>Protocole endocardite :</strong> amoxicilline 2 g en une seule prise, 1 heure avant l'acte. Allergie : clindamycine.`},
+
+  {s:"Antibiothérapie — Traitement des infections",
+   q:"Quel est le traitement antibiotique de première intention d'une infection dentaire standard ? Justifiez.",
+   a:`<strong>Amoxicilline 1 g × 2/jour pendant 5 jours.</strong><br><br>
+   <strong>Justification :</strong> les infections dentaires sont majoritairement dues aux streptocoques et à Fusobacterium nucleatum, germes sensibles à l'amoxicilline. L'efficacité est rapide dès la première dose. 90 % des prescriptions pourraient être de l'amoxicilline seule.<br><br>
+   <strong>Durée :</strong> 5 jours suffisent dans la majorité des cas ; pour un abcès drainé, 3 jours peuvent suffire. L'Augmentin est réservé aux infections spécifiques impliquant le staphylocoque doré (greffe sinusienne, ostéite profonde).`},
+
+  /* ── NUMÉRIQUE ── */
+  {s:"Implantologie numérique — Chirurgie guidée",
+   q:"Quelles sont les indications et les limites de la chirurgie implantaire guidée statique ?",
+   a:`<strong>Indications :</strong><ul>
+   <li>Corridor osseux étroit nécessitant une précision maximale.</li>
+   <li>Zone esthétique (préparation de la couronne provisoire en amont).</li>
+   <li>Pose immédiate (axe critique pour le profil d'émergence).</li>
+   <li>Opérateur débutant dans un cas complexe.</li>
+   </ul>
+   <strong>Avantages :</strong> meilleure précision que le free-hand, possibilité de préparer les provisoires en amont, coût modéré.<br><br>
+   <strong>Limites :</strong> feedback tactile réduit (ne perçoit pas bien la qualité osseuse), flexibilité intra-opératoire limitée, risque d'erreur si le guide n'est pas bien stabilisé, inefficace en édentement complet sans repères (muqueuse compressible).`},
+
+  {s:"Implantologie numérique — Profil d'émergence",
+   q:"Qu'est-ce que le profil d'émergence implantaire ? Pourquoi est-il crucial et comment est-il obtenu ?",
+   a:`<strong>Définition :</strong> géométrie tridimensionnelle de la transition entre la surface de l'implant/pilier et la couronne prothétique — elle détermine l'architecture gingivale et l'esthétique.<br><br>
+   <strong>Importance :</strong> la gencive cicatrise en épousant la géométrie du pilier. Un profil contrôlé guide les tissus vers une architecture stable et esthétique, diminue les inflammations liées aux démontages répétés.<br><br>
+   <strong>Obtention :</strong><ul>
+   <li>Pilier SSA/SSAGF personnalisé au composite flow dès la pose.</li>
+   <li>Couronne provisoire immédiate avec profil anatomique.</li>
+   <li>Conditionnement tissulaire progressif entre la pose et la couronne définitive.</li>
+   </ul>`},
+
+  /* ── EII ── */
+  {s:"EII — Conditions et protocole",
+   q:"Quelles sont les conditions indispensables pour réaliser une extraction-implantation immédiate (EII) en secteur antérieur ?",
+   a:`<strong>Conditions requises :</strong><ul>
+   <li><strong>Alvéole de Type 1 (classification d'Elian) :</strong> paroi vestibulaire intacte.</li>
+   <li><strong>Stabilité primaire obtenue :</strong> ancrage dans l'os natif apical (sous-forage si nécessaire), couple d'insertion suffisant.</li>
+   <li><strong>Absence d'infection active</strong> au moment de la pose.</li>
+   <li><strong>Biotype gingival épais</strong> (plus tolérant à la résorption).</li>
+   </ul>
+   <strong>Protocole :</strong> extraction atraumatique → comblement systématique du gap vestibulaire → implant de diamètre réduit → enfouissement sous-crestal de 1,5-2 mm → greffe conjonctive ou Dual Zone → mise en esthétique immédiate (couronne provisoire ou pilier de cicatrisation personnalisé).`},
+];
+
+/* ═══════════════ QUIZ STATE ═══════════════ */
+let QZ={deck:[],failed:[],okCount:0,total:0,cur:0};
+
+function openQuiz(){
+  const n=parseInt(document.getElementById('quiz-count').value)||10;
+  document.getElementById('view-home').style.display='none';
+  document.getElementById('view-chapter').style.display='none';
+  document.getElementById('view-quiz').style.display='block';
+  window.scrollTo(0,0);
+
+  let pool=[...QUIZ_BANK];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const deck = n===0 ? pool : pool.slice(0,Math.min(n,pool.length));
+
+  QZ={deck,failed:[],okCount:0,total:deck.length,cur:0};
+  document.getElementById('qz-fc').style.display='';
+  document.getElementById('qz-nav-btns').style.display='';
+  document.getElementById('qz-empty').classList.remove('visible');
+  qzShow();
+}
+
+function qzShow(){
+  const card=QZ.deck[QZ.cur];
+  if(!card)return;
+  const inner=document.getElementById('qz-inner');
+  inner.style.transition='none';
+  document.getElementById('qz-fc').classList.remove('flipped');
+  setTimeout(()=>{inner.style.transition=''},10);
+  document.getElementById('qz-tag').textContent=card.s;
+  document.getElementById('qz-q').textContent=card.q;
+  document.getElementById('qz-a').innerHTML=card.a;
+  document.getElementById('qz-nav-count').textContent=`${QZ.cur+1} / ${QZ.deck.length}`;
+  document.getElementById('qz-prev').disabled=QZ.cur===0;
+  document.getElementById('qz-next').disabled=QZ.cur===QZ.deck.length-1;
+  qzUpdateUI();
+}
+
+function qzPrev(){if(QZ.cur>0){QZ.cur--;qzShow();}}
+function qzNext(){if(QZ.cur<QZ.deck.length-1){QZ.cur++;qzShow();}}
+
+document.getElementById('qz-fc').addEventListener('click',function(e){
+  if(e.target.closest('.btn-act'))return;
+  this.classList.toggle('flipped');
+});
+
+function qzMarkOk(){
+  QZ.okCount++;
+  QZ.deck.splice(QZ.cur,1);
+  if(QZ.deck.length===0){qzShowEmpty();return;}
+  if(QZ.cur>=QZ.deck.length)QZ.cur=QZ.deck.length-1;
+  qzShow();
+}
+
+function qzMarkFail(){
+  const card=QZ.deck.splice(QZ.cur,1)[0];
+  QZ.failed.push(card);
+  if(QZ.deck.length===0){qzShowEmpty();return;}
+  if(QZ.cur>=QZ.deck.length)QZ.cur=QZ.deck.length-1;
+  qzShow();
+}
+
+function qzShowEmpty(){
+  document.getElementById('qz-fc').style.display='none';
+  document.getElementById('qz-nav-btns').style.display='none';
+  document.getElementById('qz-empty').classList.add('visible');
+  const pct=Math.round((QZ.okCount/QZ.total)*100);
+  document.getElementById('qz-score-row').innerHTML=
+    `<span class="score-badge b-ok">${QZ.okCount} / ${QZ.total} maîtrisées</span>
+     <span class="score-badge b-fail">${QZ.failed.length} à revoir</span>
+     <span class="score-badge" style="background:var(--accent-l);color:var(--accent)">${pct}%</span>`;
+  qzUpdateUI();
+}
+
+function qzUpdateUI(){
+  const rem=QZ.deck.length,total=QZ.total;
+  document.getElementById('qz-pf').style.width=`${(QZ.okCount/total)*100}%`;
+  document.getElementById('qz-pt').textContent=`${QZ.okCount} / ${total}`;
+  document.getElementById('qz-rem').textContent=`${rem} restante${rem>1?'s':''}`;
+  document.getElementById('qz-ok').textContent=`${QZ.okCount} ✓`;
+  document.getElementById('qz-fail').textContent=`${QZ.failed.length} ✗`;
+}
+
+buildHome();
+</script>
+</body>
+</html>
